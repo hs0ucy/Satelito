@@ -1,0 +1,76 @@
+-- @module file
+local file = {}
+local lfs = require 'lfs'
+local mimetypes = require 'mimetypes'
+local lume = require 'satelito.lib.lume.lume'
+--
+-- Open & read the content of a file
+function file.read(filepath)
+  local _file = assert(io.open(filepath, 'r'))
+	local content = _file:read '*a'
+
+	_file:close()
+
+	return content
+end
+
+-- Create a file and add data in it
+function file.write(filepath, data)
+  local _file = io.open(filepath, 'w+')
+
+  _file:write(data)
+  _file:close()
+
+  return assert(lfs.attributes(filepath).mode == 'file')
+end
+
+-- Get basename from a file path
+function file.get_basename(filepath)
+  return filepath:gsub('(.*/)(.*)', '%2')
+end
+
+-- Get the directory of a file
+function file.get_dirname(filepath)
+  return filepath:match("(.*/)") and filepath:match("(.*/)") or ''
+end
+
+-- Get directory basename
+function file.get_basedir(dirname)
+  return dirname:match('^.+/(.+)$')
+end
+
+function file.get_relpath(filepath, dirname)
+  return filepath:sub((dirname):len() + 1)
+end
+
+-- Get the modified file from a list of paths
+function file.get_lastmodified(filelist)
+  return math.max(table.unpack(lume.map(filelist,
+                                     function(fl)
+                                       return lfs.attributes(fl).modification
+                                     end
+  )))
+end
+
+-- Check if the file is markdown
+function file.is_markdown(filepath)
+  return (mimetypes.guess(filepath) == 'text/x-markdown')
+end
+
+-- Check if the file is index.md
+function file.is_index(filepath)
+  return (file.get_basename(filepath) == 'index.md')
+end
+
+-- Create a dirtree
+function file.mkdir(filepath)
+  local sep, pStr = package.config:sub(1, 1), ''
+
+  for dir in filepath:gmatch('[^' .. sep .. ']+') do
+    pStr = pStr .. sep .. dir
+
+    lfs.mkdir(lfs.currentdir() .. pStr)
+  end
+end
+
+return file

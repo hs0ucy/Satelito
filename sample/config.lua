@@ -1,0 +1,28 @@
+
+--
+-- Website Configuration File
+--
+
+return {
+    domainname = "luvgoude.tld",
+    url = "https://luvgoude.tld",
+    language = "en",
+
+    -- Main paths
+    paths = {
+        content = 'content/',
+        css = 'public_html/css/',
+        images = 'public_html/images/',
+        public_html = 'public_html/',
+        templates = 'templates/',
+    },
+
+    -- Accepted mime types of the non-textual content
+    mimetypes = {
+        'image/svg+xml',
+        'image/gif',
+        'image/jpeg',
+        'image/png',
+        'application/pdf',
+    },
+}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="<%= language -%>">
+  <%- head %>
+  <body class="layout <%- template or posttype or 'default' -%>" id="t">
+    <%- navigation -%>
+
+    <main class="main" id="m">
+      <%- post %>
+    </main>
+
+    <footer class="footer-banner">
+      <div>
+        <time><%= os.date('%Y') -%></time>
+      </div>
+    </footer>
+  </body>
+</html>

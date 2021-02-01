@@ -1,7 +1,8 @@
 
---
--- Website Configuration File
---
+--[[
+  Satelito website configuration file.
+  <https://soucy.cc/git/satelito/file/README.md.html>
+]]
 
 return {
     domainname = "luvgoude.tld",
@@ -10,7 +11,7 @@ return {
 
     -- Main paths
     paths = {
-        content = 'content/',
+        content = 'content/', -- where are the source files
         css = 'public_html/css/',
         images = 'public_html/images/',
         public_html = 'public_html/',

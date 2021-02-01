@@ -11,6 +11,6 @@ You must have Luarocks installed on your computer.
 - =find mySiteSrc/ -name '*.md' | satelito --export=
 - =ag '' --markdown -l mySitesrc/ | satelito --export=
 
-Watch changes =find= et =entr=:
+  Watch changes =find= et =entr=:
 
 - =find mySiteSrc/ | entr -s 'echo "Modification!" && find mySiteSrc/ -name "*.md" | ./satelito/satelito --export'=

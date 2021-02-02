@@ -5,7 +5,8 @@ source = {
 }
 description = {
     homepage = "https://soucy.cc/git/satelito/files.html",
-    license = "MIT"
+    license = "MIT",
+    summary = "Satelito is a static [web] site (or page) generator (ssg) made with Lua script."
 }
 dependencies = {
     "lua >= 5.3",
@@ -38,5 +39,6 @@ build = {
         bin = {
             "bin/satelito"
         }
-    }
+    },
+    copy_directories = { "sample" }
 }

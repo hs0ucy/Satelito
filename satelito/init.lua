@@ -32,17 +32,15 @@ local parser = argparse()
 local init
 local args
 
-parser:option('-f --file', 'Input a markdown filepath.'):args(1)
-parser:flag('-p --pipeline', 'Input one or more markdown files through the pipeline.')
-parser:flag('-e --export', 'Export the outputed HTML in the `paths.public_html` folder.')
---parser:flag('-s --site', 'Explicitly process the content in site mode instead of the default page mode.')
-
 parser:mutex(
-   parser:option('-f --file'),
-   parser:flag('-p --pipeline')
+   parser:option('-f --file', 'Input a markdown filepath.'),
+   parser:flag('-p --pipeline', 'Input one or more markdown files through the pipeline.')
+  --parser:flag('-s --site', 'Explicitly process the content in site mode instead of the default page mode.')
 )
+parser:flag('-e --export', 'Export the outputed HTML in the *paths.public_html* folder.')
 
-init = parser:command('init', 'Init the sample website in your $HOME.')
+init = parser:command('init', 'Init the sample website in your $HOME folder.')
+
 args = parser:parse()
 
 if args['init'] then

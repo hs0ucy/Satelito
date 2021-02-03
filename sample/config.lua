@@ -14,7 +14,14 @@ return {
   },
 
   author = {
-    name = "Lua Luvgoude"
+    name = "Lua Luvgoude",
+    uri = "https://luvgoude.tld/#",
+    relme = {
+      "https://mastodon.sdf.org/@luvgoude",
+      "https://pixelfed.social/luvgoude",
+      "https://peertube.social/accounts/luvgoude",
+      "https://codeberg.org/luvgoude",
+    },
   },
 
   -- Main paths

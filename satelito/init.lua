@@ -44,12 +44,15 @@ init = parser:command('init', 'Init the sample website in your $HOME folder.')
 args = parser:parse()
 
 if args['init'] then
-  os.execute('curl -s https://soucy.cc/satelito-sample.tar.gz -o ~/satelito-sample.tar.gz')
-  os.execute('tar -xvzf ~/satelito-sample.tar.gz -C ~/')
-  os.execute('ls -la ~/sample')
+  os.execute('mkdir ~/satelito-sample')
+  os.execute('git clone git://soucy.cc/satelito-sample.git ~/satelito-sample')
+  print('--------------------------------------------------------------------------------------------')
+  os.execute('ls -la ~/satelito-sample')
+  print('--------------------------------------------------------------------------------------------')
+  print('You shoul rename `~/satelito-sample` and edit `~/sample/config.lua` according to your needs.')
+  print('--------------------------------------------------------------------------------------------')
 
-  print('-----------------------------------------------------------------------------------')
-  print('You shoul rename `~/sample` and edit `~/sample/config.lua` according to your needs.')
+  return
 end
 
 if args['file'] and file.is_markdown(args['file']) then
@@ -90,4 +93,6 @@ if args['pipeline'] then
       os.exit()
     end
   end
+
+  return
 end

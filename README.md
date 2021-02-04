@@ -20,9 +20,6 @@ If the installation went successfully you can test Satelito by invoking the help
 
   * `satelito -h`
 
-
-
-
 ---
 
 - `find mySiteSrc/ -name '*.md' | satelito --export`

@@ -40,6 +40,5 @@ build = {
         bin = {
             "bin/satelito"
         }
-    },
-    copy_directories = { "sample" }
+    }
 }

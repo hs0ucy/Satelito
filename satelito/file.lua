@@ -69,7 +69,7 @@ function file.mkdir(filepath)
   for dir in filepath:gmatch('[^' .. sep .. ']+') do
     pStr = pStr .. sep .. dir
 
-    lfs.mkdir(lfs.currentdir() .. pStr)
+    lfs.mkdir(pStr)
   end
 end
 

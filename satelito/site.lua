@@ -20,7 +20,7 @@ local function find_config(filepath)
 end
 
 function site.get_root(filepath)
-    return find_config(filepath):match("(.*/)"):sub(1, -2)
+  return find_config(filepath):match("(.*/)"):sub(1, -2)
 end
 
 function site.set_config(filepath)

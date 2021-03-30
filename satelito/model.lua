@@ -8,9 +8,9 @@ local file = require 'satelito.file'
 local site = require 'satelito.site'
 local inspect = require 'inspect'
 
-function model.get(filepath)
+function model.get(filepath, siteconfig)
   -- The site config.lua file
-  local config = assert(site.set_config(filepath))
+  local config = (siteconfig or site.set_config(filepath))
   -- The metadata file of a filepath
   local parameters_file = lfs.attributes(filepath:match('(.+)%..*') .. '.lua')
     and dofile(filepath:match('(.+)%..*') .. '.lua')

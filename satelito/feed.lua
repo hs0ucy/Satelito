@@ -4,7 +4,6 @@ local feed = {}
 local lume = require 'satelito.lib.lume.lume'
 local file = require 'satelito.file'
 local list = require 'satelito.list'
-local model = require 'satelito.model'
 local site = require 'satelito.site'
 local template = require 'satelito.template'
 

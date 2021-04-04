@@ -23,7 +23,7 @@ function list.build(filepath)
           local child_content = { content = assert(markdown(file.read(child))) }
           local child_parameters = assert(model.get(child))
 
-          table.insert(_list, lume.extend({}, child_content, child_parameters))
+          _list[#_list+1] = lume.extend({}, child_content, child_parameters)
         end
       end
     end

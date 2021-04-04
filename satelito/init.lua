@@ -15,8 +15,6 @@ local parser = argparse()
   :name 'satelito'
   :description 'Satelito is a static site generator in lua script.'
   :epilog 'For more info, see https://soucy.cc/git/satelito/file/README.md.html'
-local init
-local make
 local args
 
 parser:mutex(
@@ -25,8 +23,9 @@ parser:mutex(
 )
 parser:flag('-e --export', 'Export the outputed HTML in the *paths.public_html* folder.')
 
-init = parser:command('init', 'Init the sample website in your $HOME folder.')
-make = parser:command('make', 'Explicitly process the content in site mode instead of the default page mode.')
+local init = parser:command('init', 'Init the sample website in your $HOME folder.')
+local make = parser:command('make', 'Explicitly process the content in site mode instead of the default page mode.')
+local test = parser:command('test', 'Test some features')
 
 args = parser:parse()
 
@@ -90,13 +89,18 @@ end
 
 if args['make'] then
   local config
-  local content
+  local contentdir
 
   if file.exists('config.lua') then
     -- Add the currentdir to the package.path
     package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
+
+    local counter = 0
+    local timestart = os.time()
+
     -- Set config.lua in a table
     config = require 'config'
+
     -- Absolute path to the content directory
     contentdir = lfs.currentdir() .. '/' .. config.paths.content
 
@@ -105,6 +109,8 @@ if args['make'] then
         local filemeta = model.get(filepath, config)
         local html, html_path = page.build(filepath, filemeta)
         local feed_xml, feed_xml_path
+
+        counter = counter+1
 
         if args['export'] then
           page.export(html_path, html)
@@ -121,6 +127,51 @@ if args['make'] then
         end
       end
     end
+
+    print('Satelito builded ' .. counter .. ' HTML pages in ' .. os.difftime(os.time(), timestart) .. ' seconds.')
+  else
+    print('There is no "config.lua" here.')
+    os.exit()
+  end
+end
+
+if args['test'] then
+  local config
+
+  if file.exists('config.lua') then
+    -- Add the currentdir to the package.path
+    package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
+
+    local timestart = os.time()
+    local sitemap = {}
+
+    -- Set config.lua in a table
+    config = require 'config'
+
+    -- Absolute path to the 'content/' directory
+    local contentdir = lfs.currentdir() .. '/' .. config.paths.content
+
+    -- Array of templates
+    local templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
+
+    for filepath in dirtree.get(contentdir) do
+      if file.is_markdown(filepath) then
+        local meta = model.set(filepath, config, contentdir)
+
+        sitemap[meta.relpath] = lume.extend({}, meta)
+      end
+    end
+
+    for _, v in pairs(sitemap) do
+      v.site = sitemap
+      local html, html_path = page.make(v, templates)
+
+      page.export(html_path, html)
+    end
+
+    --print(inspect(sitemap))
+
+    print('Satelito builded in ' .. os.difftime(os.time(), timestart) .. ' second(s).')
   else
     print('There is no "config.lua" here.')
     os.exit()

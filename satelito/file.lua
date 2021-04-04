@@ -4,11 +4,11 @@ local file = {}
 local lfs = require 'lfs'
 local mimetypes = require 'mimetypes'
 local lume = require 'satelito.lib.lume.lume'
+local dirtree = require 'satelito.dirtree'
 
 -- Check if a file exists
 function file.exists(filepath)
   local _file = io.open(filepath, 'r')
-	local is_file = _file ~= nil and true or false
 
   if _file ~= nil then
     _file:close()
@@ -58,6 +58,26 @@ function file.get_relpath(filepath, dirname)
   return filepath:sub((dirname):len() + 1)
 end
 
+function file.get_rellink(filepath, dirname)
+  if  file.is_index(filepath) then
+    return file.get_dirname(file.get_relpath(filepath, dirname))
+  else
+    return '/' .. file.get_relpath(filepath, dirname):match('(.+)%..*') .. '.html'
+  end
+end
+
+function file.get_permalink(filepath, dirname, url)
+  return url .. '/' .. file.get_relpath(filepath, dirname):match('(.+)%..*') .. '.html'
+end
+
+function file.get_exportlink(filepath, dirname, htmlpath)
+  return htmlpath .. file.get_relpath(filepath, dirname):match('(.+)%..*') .. '.html'
+end
+
+function file.get_metafile(filepath)
+  return dofile(filepath:match('(.+)%..*') .. '.lua')
+end
+
 -- Get the modified file from a list of paths
 function file.get_lastmodified(filelist)
   return math.max(table.unpack(lume.map(filelist,
@@ -75,6 +95,22 @@ end
 -- Check if the file is index.md
 function file.is_index(filepath)
   return (file.get_basename(filepath) == 'index.md')
+end
+
+--
+function file.get_collection(filepath, dirname)
+  local collection = {}
+
+  for subfilepath in dirtree.get(file.get_dirname(filepath)) do
+    if subfilepath
+      and file.is_markdown(subfilepath)
+      and not file.is_index(subfilepath)
+    then
+      collection[#collection+1] = file.get_relpath(subfilepath, dirname)
+    end
+  end
+
+  return collection
 end
 
 -- Create a dirtree

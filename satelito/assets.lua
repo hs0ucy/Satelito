@@ -11,9 +11,12 @@ function assets.export(filepath)
   local config = assert(site.set_config(filepath), "Sorry, the site configuration can't be set")
   local mtypes = assert(config.mimetypes)
   local siblings = assert(lume.array(lfs.dir(file.get_dirname(filepath))))
+  local function is_in_mimetypes(f)
+    return lume.any(mtypes, function(mtype) return mtype == mimetypes.guess(f) end)
+  end
 
   for _, sibling in ipairs(siblings) do
-    if lume.any(mtypes, function(mtype) return mtype == mimetypes.guess(sibling) end) then
+    if is_in_mimetypes(sibling) then
       local content_dir = site.get_root(filepath) .. '/' .. config.paths.content
       local public_dir = site.get_root(filepath) .. '/' .. config.paths.public_html
       local src_dir = file.get_dirname(filepath)

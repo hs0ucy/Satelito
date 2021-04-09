@@ -80,10 +80,12 @@ end
 
 -- Get the modified file from a list of paths
 function file.get_lastmodified(filelist)
-  return math.max(table.unpack(lume.map(filelist,
-                                        function(fl)
-                                          return lfs.attributes(fl).modification
-                                        end
+  return math.max(
+    table.unpack(
+      lume.map(filelist,
+               function(fl)
+                 return lfs.attributes(fl).modification
+               end
   )))
 end
 
@@ -128,4 +130,15 @@ function file.mkdir(filepath)
   end
 end
 --
+
+--- Export a file to a specific location
+-- @name file.export
+-- @param filepath the location path of the file
+-- @param filecontent a string that is a code block
+-- @return execute a file.write function
+function file.export(filepath, filecontent)
+  file.mkdir(file.get_dirname(filepath))
+  return file.write(filepath, filecontent)
+end
+
 return file

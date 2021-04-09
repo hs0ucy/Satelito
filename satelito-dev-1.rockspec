@@ -1,5 +1,5 @@
 package = "satelito"
-version = "dev-1"
+version = "dev-2"
 source = {
     url = "git://soucy.cc/satelito.git",
     tag = "Dev.2.0"

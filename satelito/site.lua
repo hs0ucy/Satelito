@@ -1,4 +1,6 @@
+-- @module site
 local site = {}
+--
 local lfs = require 'lfs'
 
 --- From a filepath get the closest 'config.lua' by climbing the

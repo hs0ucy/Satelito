@@ -2,7 +2,7 @@ package = "satelito"
 version = "dev-1"
 source = {
     url = "git://soucy.cc/satelito.git",
-    tag = "Dev.1.0"
+    tag = "Dev.2.0"
 }
 description = {
     homepage = "https://soucy.cc/git/satelito/files.html",

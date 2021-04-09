@@ -14,7 +14,6 @@ dependencies = {
     ---
     "argparse >= 0.7.1-1",
     "etlua >= 0.6.0",
-    "md5 >= 1.3-1",
     "mimetypes >= 1.0.0-2",
     "lua-discount >= 1.2.10.1-1",
     "luafilesystem >= 1.8.0-1",
@@ -28,7 +27,6 @@ build = {
         ["satelito.dirtree"] = "satelito/dirtree.lua",
         ["satelito.feed"] = "satelito/feed.lua",
         ["satelito.file"] = "satelito/file.lua",
-        ["satelito.list"] = "satelito/list.lua",
         ["satelito.model"] = "satelito/model.lua",
         ["satelito.page"] = "satelito/page.lua",
         ["satelito.site"] = "satelito/site.lua",

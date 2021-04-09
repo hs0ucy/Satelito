@@ -1,10 +1,10 @@
+-- @module page
 local page = {}
 --
 local etlua = require 'etlua'
 local lume = require 'satelito.lib.lume.lume'
 local file = require 'satelito.file'
 local template = require 'satelito.template'
-local inspect = require 'inspect'
 
 --- Build a page from markdown/lua to HTML
 -- @name page.build

@@ -1,7 +1,8 @@
 -- @module dirtree
-local lfs = require 'lfs' -- luafilesystem
 local dirtree = {}
 --
+local lfs = require 'lfs' -- luafilesystem
+
 function dirtree.get(dir)
     assert(dir and dir ~= '', 'directory parameter is missing or empty')
 
@@ -17,8 +18,6 @@ function dirtree.get(dir)
                 entry = dir..'/'..entry
 
                 local attr = lfs.attributes(entry)
-
-                --print('DIR ' .. dir, 'ENTRY ' .. entry)
 
                 coroutine.yield(entry,dir,attr)
 

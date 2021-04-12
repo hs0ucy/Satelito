@@ -18,6 +18,7 @@ function page.make(filemeta, templates)
   local layout = etlua.compile(file.read(template.find(templates, filemeta.layout)))
   local html = layout(
     lume.extend({},
+      filemeta,
       {post = post(lume.extend({}, filemeta))},
       {head = head(lume.extend({}, filemeta))},
       {navigation = navigation(lume.extend({}, filemeta))}

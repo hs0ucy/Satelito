@@ -42,7 +42,7 @@ if args['init'] then
   os.execute('rm -Rf ~/satelito-sample/.git')
   os.execute('ls -la ~/satelito-sample')
   print('--------------------------------------------------------------------------------------------')
-  print('You shoul rename `~/satelito-sample` and edit `~/satelito-sample/config.lua` according to your needs.')
+  print('You should rename `~/satelito-sample` and edit `~/satelito-sample/config.lua` according to your needs.')
   print('--------------------------------------------------------------------------------------------')
 
   return
@@ -162,7 +162,8 @@ if args['make'] then
       end
     end
 
-    print('Satelito built that site in approximately ' .. os.difftime(os.time(), timestart) .. ' second(s).')
+    print('Satelito built ' .. lume.count(sitemap) .. ' HTML page(s) in approximately ' .. os.difftime(os.time(), timestart) .. ' second(s).')
+    --print('Satelito built that site in approximately ' .. os.difftime(os.time(), timestart) .. ' second(s).')
   else
     print('There is no "config.lua" here.')
     os.exit()

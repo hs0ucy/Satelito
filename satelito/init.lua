@@ -56,7 +56,7 @@ if args['pipe'] then
   local sitemap = {}
 
   for filepath in (io.lines()) do
-    if file.is_markdown(filepath) then
+    if file.is_markdown(filepath) or file.is_html(filepath) then
       local configpath = site.get_config(filepath)
 
       -- Change the current directory to the config's directory
@@ -131,7 +131,7 @@ if args['make'] then
 
     --
     for filepath in dirtree.get(contentdir) do
-      if file.is_markdown(filepath) then
+      if file.is_markdown(filepath) or file.is_html(filepath) then
         local meta = model.set(filepath, config, contentdir)
 
         sitemap[meta.relpath] = lume.extend({}, meta)

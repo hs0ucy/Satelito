@@ -41,7 +41,7 @@ function model.set(filepath, config, contentdir)
   pagemeta.time_modified_child = file.get_lastmodified(lume.array(dirtree.get(file.get_dirname(filepath))))
 
   -- Unique page ID for the Atom feed
-  pagemeta.id = 'tag:' .. config.domainname .. ',' .. pagemeta.date .. ':' .. pagemeta.rellink
+  pagemeta.id = 'tag:' .. config.siteurl:match('^%w+://([^/]+)') .. ',' .. pagemeta.date .. ':' .. pagemeta.rellink
 
   -- HTML content
   pagemeta.content = markdown(file.read(filepath))

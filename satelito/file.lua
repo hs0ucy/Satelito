@@ -94,6 +94,11 @@ function file.is_markdown(filepath)
   return (mimetypes.guess(filepath) == 'text/x-markdown')
 end
 
+-- Check if the file is HTML
+function file.is_html(filepath)
+  return (mimetypes.guess(filepath) == 'text/html')
+end
+
 -- Check if the file is index.md
 function file.is_index(filepath)
   return (file.get_basename(filepath) == 'index.md')

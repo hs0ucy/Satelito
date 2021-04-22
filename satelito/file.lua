@@ -75,7 +75,11 @@ function file.get_exportlink(filepath, dirname, htmlpath)
 end
 
 function file.get_metafile(filepath)
-  return dofile(filepath:match('(.+)%..*') .. '.lua')
+  if lfs.attributes(filepath:match('(.+)%..*') .. '.lua') then
+    return dofile(filepath:match('(.+)%..*') .. '.lua')
+  else
+    return nil
+  end
 end
 
 -- Get the modified file from a list of paths

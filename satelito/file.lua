@@ -101,7 +101,7 @@ end
 
 -- Check if the file is index.md
 function file.is_index(filepath)
-  return (file.get_basename(filepath) == 'index.md')
+  return (file.get_basename(filepath) == 'index.md') or (file.get_basename(filepath) == 'index.html')
 end
 
 --

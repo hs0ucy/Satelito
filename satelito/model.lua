@@ -9,7 +9,7 @@ local markdown = require 'discount' -- lua-discount
 
 function model.set(filepath, config, contentdir)
   local pagemeta = file.get_metafile(filepath) or {}
-  local time_created = (pagemeta.date..pagemeta.datetime):gsub('%W','')
+  local time_created
 
   -- If required properties are nil
   if pagemeta.title == nil then
@@ -24,6 +24,7 @@ function model.set(filepath, config, contentdir)
     pagemeta.datetime = os.date('%H:%M:%S', lfs.attributes(filepath).change)
   end
   --
+  time_created = (pagemeta.date..pagemeta.datetime):gsub('%W','')
 
   -- Path properties
   pagemeta.relpath = file.get_relpath(filepath, contentdir)

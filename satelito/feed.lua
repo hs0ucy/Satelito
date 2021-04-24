@@ -5,7 +5,6 @@ local etlua = require 'etlua'
 local lume = require 'satelito.lib.lume.lume'
 local file = require 'satelito.file'
 local template = require 'satelito.template'
-local inspect = require 'inspect'
 
 function feed.make(filemeta, templates)
   local _feed = etlua.compile(file.read(template.find(templates, filemeta.feed)))

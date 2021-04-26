@@ -15,13 +15,15 @@ function page.make(filemeta, templates)
   local post = etlua.compile(file.read(template.find(templates, filemeta.template)))
   local head = etlua.compile(file.read(template.find(templates, filemeta.head)))
   local navigation = etlua.compile(file.read(template.find(templates, filemeta.nav)))
+  local footer = etlua.compile(file.read(template.find(templates, filemeta.footer)))
   local layout = etlua.compile(file.read(template.find(templates, filemeta.layout)))
   local html = layout(
     lume.extend({},
       filemeta,
       {post = post(lume.extend({}, filemeta))},
       {head = head(lume.extend({}, filemeta))},
-      {navigation = navigation(lume.extend({}, filemeta))}
+      {navigation = navigation(lume.extend({}, filemeta))},
+      {footer = footer(lume.extend({}, filemeta))}
     )
   )
   local html_path = filemeta.exportlink

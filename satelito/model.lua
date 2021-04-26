@@ -56,9 +56,10 @@ function model.set(filepath, config, contentdir)
   pagemeta.layout = pagemeta.layout or 'layout'
   pagemeta.head = pagemeta.head or 'head'
   pagemeta.nav = pagemeta.nav or 'navigation'
+  pagemeta.footer = pagemeta.footer or 'footer'
   pagemeta.feed = pagemeta.feed or 'feed.xml'
 
-  return lume.extend({}, pagemeta, config)
+  return lume.extend({}, config, pagemeta)
 end
 
 return model

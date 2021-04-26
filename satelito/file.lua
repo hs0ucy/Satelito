@@ -21,6 +21,10 @@ end
 
 -- Open & read the content of a file
 function file.read(filepath)
+  if not filepath then
+    print('A file is missing ...')
+  end
+
   local _file = assert(io.open(filepath, 'r'))
 	local content = _file:read '*a'
 

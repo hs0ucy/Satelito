@@ -44,7 +44,11 @@ function model.set(filepath, config, contentdir)
   pagemeta.id = 'tag:' .. config.siteurl:match('^%w+://([^/]+)') .. ',' .. pagemeta.date .. ':' .. pagemeta.rellink
 
   -- HTML content
-  pagemeta.content = markdown(file.read(filepath))
+  if file.is_markdown(filepath) then
+    pagemeta.content = markdown(file.read(filepath))
+  elseif file.is_html(filepath) then
+    pagemeta.content = file.read(filepath)
+  end
 
   -- List and Feed
   if file.is_index(filepath) and pagemeta.list ~= false then

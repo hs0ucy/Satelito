@@ -132,6 +132,15 @@ the basename of the file, then the current datetime.
 
 ## Usage
 
+The easiest way to build your website is with the `make` command. Go
+to the main folder, the one with your `config.lua`, and then:
+
+  `satelito make --export`.
+
+The `--export` option is to write the files in the `public_html/`
+folder, otherwise it will only display all the HTML files in the
+terminal (it's the same behaviour for the `pipe` command).
+
 Search recursively for all the markdown (or HTML) files with `find`, and piped
 directly as input to `satelito` with the `pipe` command:
 

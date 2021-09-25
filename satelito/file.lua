@@ -64,7 +64,7 @@ end
 
 function file.get_rellink(filepath, dirname)
   if  file.is_index(filepath) then
-    return file.get_dirname(file.get_relpath(filepath, dirname))
+    return '/' .. file.get_dirname(file.get_relpath(filepath, dirname))
   else
     return '/' .. file.get_relpath(filepath, dirname):match('(.+)%..*') .. '.html'
   end

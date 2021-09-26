@@ -27,6 +27,7 @@ build = {
         ["satelito.dirtree"] = "satelito/dirtree.lua",
         ["satelito.feed"] = "satelito/feed.lua",
         ["satelito.file"] = "satelito/file.lua",
+        ["satelito.list"] = "satelito/list.lua",
         ["satelito.model"] = "satelito/model.lua",
         ["satelito.page"] = "satelito/page.lua",
         ["satelito.site"] = "satelito/site.lua",

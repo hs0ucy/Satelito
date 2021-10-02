@@ -10,13 +10,16 @@ local template = require 'satelito.template'
 -- @name page.build
 -- @param filepath a pathname to a markdown file
 -- @return a string that is an HTML code block
+-- @return a string that is a filepath
 
 function page.make(filemeta, templates)
+  -- Compile different parts of the page
   local post = etlua.compile(file.read(template.find(templates, filemeta.template)))
   local head = etlua.compile(file.read(template.find(templates, filemeta.head)))
   local navigation = etlua.compile(file.read(template.find(templates, filemeta.nav)))
   local footer = etlua.compile(file.read(template.find(templates, filemeta.footer)))
   local layout = etlua.compile(file.read(template.find(templates, filemeta.layout)))
+  -- Then put them all together
   local html = layout(
     lume.extend({},
       filemeta,
@@ -26,6 +29,7 @@ function page.make(filemeta, templates)
       {footer = footer(lume.extend({}, filemeta))}
     )
   )
+  -- Get the target location of the page
   local html_path = filemeta.exportlink
 
   return html, html_path

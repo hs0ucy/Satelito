@@ -5,7 +5,9 @@ local lfs = require 'lfs' -- luafilesystem
 local lume = require 'satelito.lib.lume.lume'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
+local list = require 'satelito.list'
 local markdown = require 'discount' -- lua-discount
+local inspect = require 'inspect' -- lua-discount
 
 function model.set(filepath, config, contentdir)
   local pagemeta = file.get_metafile(filepath) or {}
@@ -53,6 +55,11 @@ function model.set(filepath, config, contentdir)
   -- List and Feed
   if file.is_index(filepath) and pagemeta.list ~= false then
     pagemeta.list = file.get_collection(filepath, contentdir)
+  end
+
+  -- Archives
+  if pagemeta.archives then
+    pagemeta.archives_children = list.get_archives(contentdir)
   end
 
   -- Templates

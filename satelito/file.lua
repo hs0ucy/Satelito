@@ -118,8 +118,7 @@ function file.get_collection(filepath, dirname)
 
   for subfilepath in dirtree.get(file.get_dirname(filepath)) do
     if subfilepath
-      and file.is_markdown(subfilepath)
-      or file.is_html(subfilepath)
+      and (file.is_markdown(subfilepath) or file.is_html(subfilepath))
       and not file.is_index(subfilepath)
     then
       collection[#collection+1] = file.get_relpath(subfilepath, dirname)

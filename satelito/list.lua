@@ -6,6 +6,7 @@ local file = require 'satelito.file'
 local inspect = require 'inspect'
 local lume = require 'satelito.lib.lume.lume'
 
+-- Children
 function list.get_children(children_list, sitemap, asc)
   local children
 
@@ -30,6 +31,7 @@ function list.get_children(children_list, sitemap, asc)
   return children
 end
 
+-- Archives
 function list.get_archives(contentdir)
   local archives_table = {}
 
@@ -78,6 +80,54 @@ function list.get_archives(contentdir)
   end
 
   return archives_table
+end
+
+-- Tags
+function list.get_tags(contentdir)
+  local tags_table = {}
+
+  -- Insert all the keywords as key of an empty subtable
+  for filepath in dirtree.get(contentdir) do
+    if file.is_markdown(filepath)
+      or file.is_html(filepath)
+      and file.get_metafile(filepath)
+    then
+      local metafile = file.get_metafile(filepath)
+
+      if metafile.keywords ~= nil then
+        for _, keyword in pairs(file.get_metafile(filepath).keywords) do
+          if keyword ~= '' then
+            tags_table[keyword] = {}
+          end
+        end
+      end
+    end
+  end
+
+  -- After insert relative links in each keyword's table
+  for filepath in dirtree.get(contentdir) do
+    if file.is_markdown(filepath)
+      or file.is_html(filepath)
+      and file.get_metafile(filepath)
+    then
+      local metafile = file.get_metafile(filepath)
+
+      if metafile.keywords ~= nil then
+        for _, keyword in pairs(file.get_metafile(filepath).keywords) do
+          if tags_table[keyword] then
+            local tags_info = {
+              title = metafile.title,
+              rellink = file.get_rellink(filepath, contentdir)
+            }
+
+            table.insert(tags_table[keyword], tags_info)
+          end
+        end
+      end
+    end
+  end
+
+  return tags_table
 end
 
 return list

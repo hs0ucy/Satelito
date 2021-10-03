@@ -7,7 +7,6 @@ local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
 local list = require 'satelito.list'
 local markdown = require 'discount' -- lua-discount
-local inspect = require 'inspect' -- lua-discount
 
 function model.set(filepath, config, contentdir)
   local pagemeta = file.get_metafile(filepath) or {}
@@ -52,7 +51,7 @@ function model.set(filepath, config, contentdir)
     pagemeta.content = file.read(filepath)
   end
 
-  -- List and Feed
+  -- List (and Feed)
   if file.is_index(filepath) and pagemeta.list ~= false then
     pagemeta.list = file.get_collection(filepath, contentdir)
   end
@@ -60,6 +59,11 @@ function model.set(filepath, config, contentdir)
   -- Archives
   if pagemeta.archives then
     pagemeta.archives_children = list.get_archives(contentdir)
+  end
+
+  -- Tags
+  if pagemeta.tags then
+    pagemeta.tags_children = list.get_tags(contentdir)
   end
 
   -- Templates

@@ -62,14 +62,6 @@ function file.get_relpath(filepath, dirname)
   return filepath:sub((dirname):len() + 1)
 end
 
-function file.get_rellink(filepath, dirname)
-  if  file.is_index(filepath) then
-    return '/' .. file.get_dirname(file.get_relpath(filepath, dirname))
-  else
-    return '/' .. file.get_relpath(filepath, dirname):match('(.+)%..*') .. '.html'
-  end
-end
-
 function file.get_permalink(filepath, dirname, url)
   return url .. '/' .. file.get_relpath(filepath, dirname):match('(.+)%..*') .. '.html'
 end
@@ -110,6 +102,14 @@ end
 -- Check if the file is index.md
 function file.is_index(filepath)
   return (file.get_basename(filepath) == 'index.md') or (file.get_basename(filepath) == 'index.html')
+end
+
+function file.get_rellink(filepath, dirname)
+  if  file.is_index(filepath) then
+    return '/' .. file.get_dirname(file.get_relpath(filepath, dirname))
+  else
+    return '/' .. file.get_relpath(filepath, dirname):match('(.+)%..*') .. '.html'
+  end
 end
 
 --

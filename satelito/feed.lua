@@ -14,5 +14,4 @@ function feed.make(filemeta, templates)
   return feed_xml, feed_xml_path
 end
 
-
 return feed

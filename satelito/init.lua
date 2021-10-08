@@ -6,13 +6,9 @@ local inspect = require 'inspect'
 --
 local lume = require 'satelito.lib.lume.lume'
 local model = require 'satelito.model'
-local assets = require 'satelito.assets'
 local dirtree = require 'satelito.dirtree'
-local feed = require 'satelito.feed'
 local file = require 'satelito.file'
-local list = require 'satelito.list'
 local site = require 'satelito.site'
-local page = require 'satelito.page'
 --
 local init
 local pipe
@@ -51,9 +47,9 @@ end
 
 -- Example: '$ find site/content/ -name "*.md" | satelito pipe'
 if args['pipe'] then
-  local timestart = os.time()
   local config
   local templates
+  local timestart = os.time()
   local sitemap = {}
 
   for filepath in (io.lines()) do
@@ -87,49 +83,19 @@ if args['pipe'] then
   -- Array of templates
   templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
 
-  -- Loop through the sitemap to create and export the HTML page
-  for k, v in pairs(sitemap) do
-    local html, html_path
-    local feed_xml, feed_xml_path
-
-    v.root = sitemap
-    v.children = list.get_children(v.list, sitemap, v.asc)
-
-    -- Make the page
-    html, html_path = page.make(v, templates)
-
-    if args['export'] then
-      file.export(html_path, html)
-    else
-      print(html)
-    end
-
-    if file.is_index(k) and args['export'] then
-      feed_xml, feed_xml_path = feed.make(v, templates)
-
-      file.export(feed_xml_path, feed_xml)
-    end
-
-    -- Copy assets to the public_html/ folder
-    if args['export'] then
-      assets.export(v)
-    end
-  end
-
-  print('Satelito built ' .. lume.count(sitemap) .. ' HTML page(s) in approximately ' .. os.difftime(os.time(), timestart) .. ' second(s).')
-  return
+  return site.make(sitemap, templates, args['export'], timestart)
 end
 
 -- Example: '$ satelito make --export'
 if args['make'] then
   local config
+  local templates
+  local timestart = os.time()
+  local sitemap = {}
 
   if file.exists('config.lua') then
     -- Add the currentdir to the package.path
     package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
-
-    local timestart = os.time()
-    local sitemap = {}
 
     -- Set config.lua in a table
     config = require 'config'
@@ -137,10 +103,6 @@ if args['make'] then
     -- Absolute path to the 'content/' directory
     local contentdir = lfs.currentdir() .. '/' .. config.paths.content
 
-    -- Array of templates
-    local templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
-
-    --
     for filepath in dirtree.get(contentdir) do
       if file.is_markdown(filepath) or file.is_html(filepath) then
         local meta = model.set(filepath, config, contentdir)
@@ -149,37 +111,10 @@ if args['make'] then
       end
     end
 
-    --
-    for k, v in pairs(sitemap) do
-      local html, html_path
-      local feed_xml, feed_xml_path
+    -- Array of templates
+    templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
 
-      v.root = sitemap
-      v.children = list.get_children(v.list, sitemap, v.asc)
-
-      -- Make the page
-      html, html_path = page.make(v, templates)
-
-      -- Export the page
-      if args['export'] then
-        file.export(html_path, html)
-      else
-        print(html)
-      end
-
-      if file.is_index(k) and args['export'] then
-        feed_xml, feed_xml_path = feed.make(v, templates)
-
-        file.export(feed_xml_path, feed_xml)
-      end
-
-      -- Copy assets to the public_html/ folder
-      if args['export'] then
-        assets.export(v)
-      end
-    end
-
-    print('Satelito built ' .. lume.count(sitemap) .. ' HTML page(s) in approximately ' .. os.difftime(os.time(), timestart) .. ' second(s).')
+    return site.make(sitemap, templates, args['export'], timestart)
   else
     print('There is no "config.lua" here.')
     os.exit()

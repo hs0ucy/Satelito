@@ -13,19 +13,9 @@ function model.set(filepath, config, contentdir)
   local time_created
 
   -- If required properties are nil
-  if pagemeta.title == nil then
-    pagemeta.title = file.get_basename(filepath):match('(.+)%..*')
-  end
-
-  if pagemeta.date == nil then
-    pagemeta.date = os.date('%Y-%m-%d', lfs.attributes(filepath).change)
-  end
-
-  if pagemeta.datetime == nil then
-    pagemeta.datetime = os.date('%H:%M:%S', lfs.attributes(filepath).change)
-  end
-  --
-  time_created = (pagemeta.date..pagemeta.datetime):gsub('%W','')
+  pagemeta.title = pagemeta.title or file.get_basename(filepath):match('(.+)%..*')
+  pagemeta.date = pagemeta.date or os.date('%Y-%m-%d', lfs.attributes(filepath).change)
+  pagemeta.datetime = pagemeta.datetime or os.date('%H:%M:%S', lfs.attributes(filepath).change)
 
   -- Path properties
   pagemeta.relpath = file.get_relpath(filepath, contentdir)
@@ -37,6 +27,8 @@ function model.set(filepath, config, contentdir)
   pagemeta.dirlink = file.get_permalink(filepath, contentdir, config.siteurl):match("(.*/)")
 
   -- Time properties
+  time_created = (pagemeta.date..pagemeta.datetime):gsub('%W','')
+
   pagemeta.time_created = time_created
   pagemeta.time_modification = lfs.attributes(filepath).modification
   pagemeta.time_modified_child = file.get_lastmodified(lume.array(dirtree.get(file.get_dirname(filepath))))
@@ -65,6 +57,9 @@ function model.set(filepath, config, contentdir)
   if pagemeta.tags then
     pagemeta.tags_children = list.get_tags(contentdir)
   end
+
+  -- Change the language for a specific content
+  config.language = pagemeta.lang or config.language
 
   -- Templates
   pagemeta.template = pagemeta.template or pagemeta.posttype or 'default'

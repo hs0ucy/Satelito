@@ -74,7 +74,7 @@ function list.get_archives(contentdir)
           title = metafile.title
         }
 
-        table.insert(archives_table[year][month], archive_info)
+        archives_table[year][month][#archives_table[year][month]+1] = archive_info
       end
     end
   end
@@ -120,7 +120,7 @@ function list.get_tags(contentdir)
               rellink = file.get_rellink(filepath, contentdir)
             }
 
-            table.insert(tags_table[keyword], tags_info)
+            tags_table[keyword][#tags_table[keyword]+1] = tags_info
           end
         end
       end

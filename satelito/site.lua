@@ -59,6 +59,7 @@ function site.make(sitemap, templates, export, timestart)
     end
   end
 
+  print('--------------------------------------------------------------------------')
   print('Satelito built ' .. lume.count(sitemap) .. ' HTML page(s) in approximately ' .. os.difftime(os.time(), timestart) .. ' second(s).')
 end
 

@@ -8,6 +8,7 @@ local lume = require 'satelito.lib.lume.lume'
 local model = require 'satelito.model'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
+local sitemapxml = require 'satelito.sitemapxml'
 local site = require 'satelito.site'
 --
 local init
@@ -121,7 +122,6 @@ if args['pipe'] then
   templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
 
   print('=> Making the web site ...')
-
   return site.make(sitemap, templates, args['export'], timestart)
 end
 
@@ -161,8 +161,13 @@ if args['make'] then
     print('=> Fetching the templates ...')
     templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
 
-    print('=> Making the web site ...')
+    if config.sitemapxml and args['export'] then
+      print('=> Making the sitemap.xml file ...')
+      local sitemapxml_xml, sitemapxml_xml_path = sitemapxml.make(sitemap, templates, config.paths.public_html)
+      file.export(sitemapxml_xml_path, sitemapxml_xml)
+    end
 
+    print('=> Making the web site ...')
     return site.make(sitemap, templates, args['export'], timestart)
   else
     print('There is no "config.lua" here.')

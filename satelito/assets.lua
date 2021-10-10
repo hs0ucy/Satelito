@@ -21,7 +21,8 @@ function assets.export(filemeta)
       if not lfs.attributes(target)
         or lfs.attributes(source).modification > lfs.attributes(target).modification
       then
-        print(source, target)
+        print('=> Moving assets ...')
+        print('====> '..source..' => '..target)
 
         os.execute('cp ' .. source ..  ' ' .. target)
       end

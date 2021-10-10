@@ -31,6 +31,7 @@ build = {
         ["satelito.model"] = "satelito/model.lua",
         ["satelito.page"] = "satelito/page.lua",
         ["satelito.site"] = "satelito/site.lua",
+        ["satelito.sitemapxml"] = "satelito/sitemapxml.lua",
         ["satelito.template"] = "satelito/template.lua",
         ["satelito.lib.lume.lume"] = "satelito/lib/lume/lume.lua",
         ["satelito.lib.lume.test.test"] = "satelito/lib/lume/test/test.lua",

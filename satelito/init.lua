@@ -6,17 +6,15 @@ local inspect = require 'inspect'
 --
 local lume = require 'satelito.lib.lume.lume'
 local model = require 'satelito.model'
-local assets = require 'satelito.assets'
 local dirtree = require 'satelito.dirtree'
-local feed = require 'satelito.feed'
 local file = require 'satelito.file'
-local list = require 'satelito.list'
+local sitemapxml = require 'satelito.sitemapxml'
 local site = require 'satelito.site'
-local page = require 'satelito.page'
 --
 local init
 local pipe
 local make
+local exec
 
 local parser = argparse()
   :name 'satelito'
@@ -32,37 +30,61 @@ pipe:flag('-e --export', 'Export the outputed HTML in the *config.paths.public_h
 -- Set 'make' command
 make = parser:command('make', 'Build the site from his directory.')
 make:flag('-e --export', 'Export the outputed HTML in the *config.paths.public_html* folder.')
+-- Set the exec command
+exec = parser:command('exec', 'Execute a script frome the bin directory')
+exec:argument 'bin name'
 
 args = parser:parse()
+
+if args['exec'] then
+  package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
+
+  print(args['bin name'], inspect(lfs.currentdir()))
+
+  if args['bin name'] then
+    dofile(lfs.currentdir() .. '/bin/'..args['bin name'])
+  end
+
+end
 
 -- Example '$ satelito init'
 if args['init'] then
   os.execute('mkdir ~/satelito-sample')
   os.execute('git clone git://soucy.cc/satelito-sample.git ~/satelito-sample')
-  print('--------------------------------------------------------------------------------------------')
+  print('------------------------------------------------------------------------------------------------------')
   os.execute('rm -Rf ~/satelito-sample/.git')
   os.execute('ls -la ~/satelito-sample')
-  print('--------------------------------------------------------------------------------------------')
+  print('------------------------------------------------------------------------------------------------------')
   print('You should rename `~/satelito-sample` and edit `~/satelito-sample/config.lua` according to your needs.')
-  print('--------------------------------------------------------------------------------------------')
+  print('------------------------------------------------------------------------------------------------------')
 
   return
 end
 
 -- Example: '$ find site/content/ -name "*.md" | satelito pipe'
 if args['pipe'] then
-  local timestart = os.time()
-  local config
-  local templates
+  local configpath = false
+  local config = false
+  local contentdir = false
   local sitemap = {}
+  local templates
+  local timestart = os.time()
+
+  print('=> Satelito is on ...')
 
   for filepath in (io.lines()) do
     if file.is_markdown(filepath) or file.is_html(filepath) then
       -- Get the site configuration's path
-      local configpath = site.get_config(filepath)
+      if not configpath then
+        print('=> Searching for the nearest config.lua ...')
+        configpath = site.get_config(filepath)
+      end
 
       -- Change the current directory to the config's directory
-      lfs.chdir(file.get_dirname(configpath))
+      if lfs.currentdir()..'/' ~= file.get_dirname(configpath) then
+        print('=> Moving where the configuration file is located ...')
+        lfs.chdir(file.get_dirname(configpath))
+      end
 
       -- If the site configuration file exists
       if file.exists(configpath) then
@@ -70,77 +92,61 @@ if args['pipe'] then
         package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
 
         -- Set config.lua in a table
-        config = require 'config'
+        if not config then
+          print('=> Fetching the configuration file content ...')
+          config = require 'config'
+        end
 
         -- Absolute path to the 'content/' directory
-        local contentdir = lfs.currentdir() .. '/' .. config.paths.content
+        if not contentdir then
+          contentdir = lfs.currentdir() .. '/' .. config.paths.content
+        end
 
         -- Get the meta of the file
         local meta = model.set(filepath, config, contentdir)
 
         -- Add the meta of the file into the sitemap table
+        if lume.count(sitemap) == 0 then
+          print('=> Fetching the markdown and HTML content ...')
+        end
+
         sitemap[meta.relpath] = lume.extend({}, meta)
       end
     end
   end
 
+  print('=> '..lume.count(sitemap)..' content found')
+
   -- Array of templates
+  print('=> Fetching the templates ...')
   templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
 
-  -- Loop through the sitemap to create and export the HTML page
-  for k, v in pairs(sitemap) do
-    local html, html_path
-    local feed_xml, feed_xml_path
-
-    v.root = sitemap
-    v.children = list.get_children(v.list, sitemap, v.asc)
-
-    -- Make the page
-    html, html_path = page.make(v, templates)
-
-    if args['export'] then
-      file.export(html_path, html)
-    else
-      print(html)
-    end
-
-    if file.is_index(k) and args['export'] then
-      feed_xml, feed_xml_path = feed.make(v, templates)
-
-      file.export(feed_xml_path, feed_xml)
-    end
-
-    -- Copy assets to the public_html/ folder
-    if args['export'] then
-      assets.export(v)
-    end
-  end
-
-  print('Satelito built ' .. lume.count(sitemap) .. ' HTML page(s) in approximately ' .. os.difftime(os.time(), timestart) .. ' second(s).')
-  return
+  print('=> Making the web site ...')
+  return site.make(sitemap, templates, args['export'], timestart)
 end
 
 -- Example: '$ satelito make --export'
 if args['make'] then
   local config
+  local templates
+  local timestart = os.time()
+  local sitemap = {}
+
+  print('=> Satelito is on ...')
 
   if file.exists('config.lua') then
     -- Add the currentdir to the package.path
     package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
 
-    local timestart = os.time()
-    local sitemap = {}
-
     -- Set config.lua in a table
+    print('=> Fetching the configuration file content ...')
     config = require 'config'
 
     -- Absolute path to the 'content/' directory
     local contentdir = lfs.currentdir() .. '/' .. config.paths.content
 
-    -- Array of templates
-    local templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
+    print('=> Fetching the markdown and HTML content ...')
 
-    --
     for filepath in dirtree.get(contentdir) do
       if file.is_markdown(filepath) or file.is_html(filepath) then
         local meta = model.set(filepath, config, contentdir)
@@ -149,37 +155,20 @@ if args['make'] then
       end
     end
 
-    --
-    for k, v in pairs(sitemap) do
-      local html, html_path
-      local feed_xml, feed_xml_path
+    print('=> '..lume.count(sitemap)..' content found')
 
-      v.root = sitemap
-      v.children = list.get_children(v.list, sitemap, v.asc)
+    -- Array of templates
+    print('=> Fetching the templates ...')
+    templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
 
-      -- Make the page
-      html, html_path = page.make(v, templates)
-
-      -- Export the page
-      if args['export'] then
-        file.export(html_path, html)
-      else
-        print(html)
-      end
-
-      if file.is_index(k) and args['export'] then
-        feed_xml, feed_xml_path = feed.make(v, templates)
-
-        file.export(feed_xml_path, feed_xml)
-      end
-
-      -- Copy assets to the public_html/ folder
-      if args['export'] then
-        assets.export(v)
-      end
+    if config.sitemapxml and args['export'] then
+      print('=> Making the sitemap.xml file ...')
+      local sitemapxml_xml, sitemapxml_xml_path = sitemapxml.make(sitemap, templates, config.paths.public_html)
+      file.export(sitemapxml_xml_path, sitemapxml_xml)
     end
 
-    print('Satelito built ' .. lume.count(sitemap) .. ' HTML page(s) in approximately ' .. os.difftime(os.time(), timestart) .. ' second(s).')
+    print('=> Making the web site ...')
+    return site.make(sitemap, templates, args['export'], timestart)
   else
     print('There is no "config.lua" here.')
     os.exit()

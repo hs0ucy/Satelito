@@ -3,29 +3,27 @@ local list = {}
 --
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
-local inspect = require 'inspect'
 local lume = require 'satelito.lib.lume.lume'
 
 -- Children
 function list.get_children(children_list, sitemap, asc)
-  local children
+  local children = {}
 
   if children_list then
-    -- Sorting ASC if list have asc set to true
-    if asc then
-      table.sort(
-        children_list,
-        function(a , b) return tonumber(sitemap[a].time_created) < tonumber(sitemap[b].time_created) end
-      )
-      -- Otherwise it's DESC
-    else
-      table.sort(
-        children_list,
-        function(a , b) return tonumber(sitemap[a].time_created) > tonumber(sitemap[b].time_created) end
-      )
+    for i = 1,  #sitemap do
+      local is_child = lume.find(children_list, sitemap[i].relpath)
+
+      if is_child then
+        children[#children+1] = sitemap[i]
+      end
     end
 
-    children = lume.map(children_list, function(item) return sitemap[item] end)
+    -- Sorting ASC if list have asc set to true
+    if asc then
+      table.sort(children, function(a, b) return tonumber(a.time_created) < tonumber(b.time_created) end)
+    else
+      table.sort(children, function(a, b) return tonumber(a.time_created) > tonumber(b.time_created) end)
+    end
   end
 
   return children

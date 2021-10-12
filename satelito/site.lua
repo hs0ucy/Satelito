@@ -30,15 +30,15 @@ end
 
 -- Make the site
 function site.make(sitemap, templates, export, timestart)
-  for k, v in pairs(sitemap) do
+  for i = 1, #sitemap do
     local html, html_path
     local feed_xml, feed_xml_path
 
-    v.root = sitemap
-    v.children = list.get_children(v.list, sitemap, v.asc)
+    sitemap[i].root = sitemap
+    sitemap[i].children = list.get_children(sitemap[i].list, sitemap, sitemap[i].asc)
 
     -- Make the page
-    html, html_path = page.make(v, templates)
+    html, html_path = page.make(sitemap[i], templates)
 
     -- Export the page
     if export then
@@ -48,14 +48,14 @@ function site.make(sitemap, templates, export, timestart)
     end
 
     -- Feed
-    if file.is_index(k) and export then
-      feed_xml, feed_xml_path = feed.make(v, templates)
+    if file.is_index(sitemap[i].relpath) and export then
+      feed_xml, feed_xml_path = feed.make(sitemap[i], templates)
       file.export(feed_xml_path, feed_xml)
     end
 
     -- Copy assets to the public_html/ folder
     if export then
-      assets.export(v)
+      assets.export(sitemap[i])
     end
   end
 

@@ -34,8 +34,9 @@ function site.make(sitemap, templates, export, timestart)
     local html, html_path
     local feed_xml, feed_xml_path
 
-    sitemap[i].root = sitemap
+    --sitemap[i].root = sitemap
     sitemap[i].children = list.get_children(sitemap[i].list, sitemap, sitemap[i].asc)
+    sitemap[i].collection = list.get_collection(sitemap[i].collection, sitemap, sitemap[i].asc)
 
     -- Make the page
     html, html_path = page.make(sitemap[i], templates)

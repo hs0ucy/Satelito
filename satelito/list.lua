@@ -3,7 +3,10 @@ local list = {}
 --
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
+local lfs = require 'lfs' -- luafilesystem
 local lume = require 'satelito.lib.lume.lume'
+
+local inspect = require 'inspect'
 
 -- Children
 function list.get_children(children_list, sitemap, asc)
@@ -27,6 +30,21 @@ function list.get_children(children_list, sitemap, asc)
   end
 
   return children
+end
+
+function list.get_collection(collection, sitemap, asc)
+  if collection and type(collection) == 'table' then
+    local collection_list = {}
+    local contentdir = lfs.currentdir()..'/'..sitemap[1].paths.content
+
+    for i = 1, #collection do
+      collection_list[#collection_list+1] = file.get_collection(contentdir..collection[i], contentdir)
+    end
+
+    return list.get_children(lume.concat(table.unpack(collection_list)), sitemap, asc)
+  end
+
+  return
 end
 
 -- Archives

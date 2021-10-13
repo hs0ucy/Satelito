@@ -38,8 +38,11 @@ function list.get_collection(collection, sitemap, asc)
     local contentdir = lfs.currentdir()..'/'..sitemap[1].paths.content
 
     for i = 1, #collection do
-      -- @TODO Tester si l'item est un fichier ou un répertoire
-      collection_list[#collection_list+1] = file.get_collection(contentdir..collection[i], contentdir)
+      if lfs.attributes(contentdir..collection[i]).mode == 'directory' then
+        collection_list[#collection_list+1] = file.get_collection(contentdir..collection[i], contentdir)
+      else
+        collection_list[#collection_list+1] = { collection[i] }
+      end
     end
 
     return list.get_children(lume.concat(table.unpack(collection_list)), sitemap, asc)

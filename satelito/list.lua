@@ -13,7 +13,7 @@ function list.get_children(children_list, sitemap, asc)
   local children = {}
 
   if children_list then
-    for i = 1,  #sitemap do
+    for i = 1, #sitemap do
       local is_child = lume.find(children_list, sitemap[i].relpath)
 
       if is_child then

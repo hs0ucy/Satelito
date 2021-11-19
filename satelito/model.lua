@@ -59,7 +59,7 @@ function model.set(filepath, config, contentdir)
   end
 
   -- Change the language for a specific content
-  config.language = pagemeta.lang or config.language
+  pagemeta.language = pagemeta.language or config.language
 
   -- Templates
   pagemeta.template = pagemeta.template or pagemeta.posttype or 'default'

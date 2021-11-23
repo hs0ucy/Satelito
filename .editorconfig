@@ -10,7 +10,3 @@ insert_final_newline = true
 indent_style = space
 indent_size = 2
 trim_trailing_whitespace = true
-
-# 2 space indentation (CSS, YML, and templates HTML big family)
-#[*.{css,yml,xml,xhtml,html,vm,ftl,mustache,twig,hbs,yaml}]
-#indent_size = 2

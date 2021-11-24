@@ -13,7 +13,6 @@ local template = require 'satelito.template'
 -- @return a string that is a filepath
 
 function page.make(filemeta, templates)
-  -- Compile different parts of the page
   local head = etlua.compile(file.read(template.find(templates, filemeta.head)))
   local navigation = etlua.compile(file.read(template.find(templates, filemeta.navigation)))
   local post = etlua.compile(file.read(template.find(templates, filemeta.template)))

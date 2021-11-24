@@ -8,6 +8,21 @@ local lume = require 'satelito.lib.lume.lume'
 
 local inspect = require 'inspect'
 
+-- Pagination
+function list.set_pagination(page_list, len)
+  local sliced_list = {}
+  local i = 1
+
+  while(i < #page_list) do
+    local j = i
+
+    i = i + (len-1)
+    sliced_list[#sliced_list+1] = lume.slice(page_list, j, i)
+  end
+
+  return sliced_list
+end
+
 -- Children
 function list.get_children(children_list, sitemap, asc)
   local children = {}
@@ -28,6 +43,9 @@ function list.get_children(children_list, sitemap, asc)
       table.sort(children, function(a, b) return tonumber(a.time_created) > tonumber(b.time_created) end)
     end
   end
+
+  print(inspect(list.set_pagination(children, 2)))
+  --print(inspect(children))
 
   return children
 end

@@ -9,6 +9,7 @@ local file = require 'satelito.file'
 local list = require 'satelito.list'
 local lume = require 'satelito.lib.lume.lume'
 local page = require 'satelito.page'
+local inspect = require 'inspect'
 
 --- From a filepath get the closest 'config.lua' by climbing the
 -- directory tree
@@ -33,10 +34,21 @@ function site.make(sitemap, templates, export, timestart)
   for i = 1, #sitemap do
     local html, html_path
     local feed_xml, feed_xml_path
+    local paginated
 
-    --sitemap[i].root = sitemap
     sitemap[i].children = list.get_children(sitemap[i].list, sitemap, sitemap[i].asc)
     sitemap[i].collection = list.get_collection(sitemap[i].collection, sitemap, sitemap[i].asc)
+
+    -- If a pagination is requested
+    if sitemap[i].pagination and file.is_index(sitemap[i].relpath) then
+      paginated = list.set_pagination(sitemap[i].children, sitemap[i].pagination)
+
+      for p = 1, #paginated do
+        print('PGE ' .. p)
+        --print(inspect(paginated[p]))
+        sitemap[i].children = paginated[p]
+      end
+    end
 
     -- Make the page
     html, html_path = page.make(sitemap[i], templates)

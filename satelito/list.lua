@@ -6,8 +6,6 @@ local file = require 'satelito.file'
 local lfs = require 'lfs' -- luafilesystem
 local lume = require 'satelito.lib.lume.lume'
 
-local inspect = require 'inspect'
-
 -- Pagination
 function list.set_pagination(page_list, len)
   local sliced_list = {}
@@ -43,9 +41,6 @@ function list.get_children(children_list, sitemap, asc)
       table.sort(children, function(a, b) return tonumber(a.time_created) > tonumber(b.time_created) end)
     end
   end
-
-  print(inspect(list.set_pagination(children, 2)))
-  --print(inspect(children))
 
   return children
 end

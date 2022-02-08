@@ -73,6 +73,7 @@ function model.set(filepath, config, contentdir)
   pagemeta.navigation = pagemeta.navigation or 'navigation'
   pagemeta.footer = pagemeta.footer or 'footer'
   pagemeta.feed = pagemeta.feed or 'feed.xml'
+  pagemeta.partial = pagemeta.partial or nil
 
   -- Include a partial template and compile it
   -- @usage <%- include("test-partial") %>

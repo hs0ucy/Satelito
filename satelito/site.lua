@@ -44,7 +44,7 @@ function site.make(sitemap, templates, export, timestart)
       paginated = list.set_pagination(sitemap[i].children, sitemap[i].pagination)
 
       for p = 1, #paginated do
-        print('PGE ' .. p)
+        print(sitemap[i].title ..' PGE ' .. p)
         --print(inspect(paginated[p]))
         sitemap[i].children = paginated[p]
       end

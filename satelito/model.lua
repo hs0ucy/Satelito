@@ -72,9 +72,9 @@ function model.set(filepath, config, contentdir)
   pagemeta.footer = pagemeta.footer or 'footer'
   pagemeta.feed = pagemeta.feed or 'feed.xml'
 
+  -- Include a partial template and compile it
+  -- @usage <%- include("test-partial") %>
   pagemeta.include = function(templatename)
-    -- Include a partial template and compile it
-    -- @usage <%- include("test-partial") %>
     local inc = etlua.compile(file.read(template.find(templates, templatename)))
 
     return inc(pagemeta)

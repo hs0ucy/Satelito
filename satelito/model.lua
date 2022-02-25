@@ -70,7 +70,7 @@ function model.set(filepath, config, contentdir)
   pagemeta.template = pagemeta.template or pagemeta.posttype or 'default'
   pagemeta.layout = pagemeta.layout or 'layout'
   pagemeta.head = pagemeta.head or 'head'
-  pagemeta.nav = pagemeta.nav or 'navigation'
+  pagemeta.navigation = pagemeta.navigation or 'navigation'
   pagemeta.footer = pagemeta.footer or 'footer'
   pagemeta.feed = pagemeta.feed or 'feed.xml'
 

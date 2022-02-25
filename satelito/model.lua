@@ -22,9 +22,11 @@ function model.set(filepath, config, contentdir)
 
   -- Path properties
   pagemeta.relpath = file.get_relpath(filepath, contentdir)
+  pagemeta.reldir = pagemeta.relpath:match("(.*/)")
 
   -- Link properties
   pagemeta.rellink = file.get_rellink(filepath, contentdir)
+  pagemeta.rellinkdir = '/'.. (pagemeta.reldir ~= nil and pagemeta.reldir or '')
   pagemeta.permalink = file.get_permalink(filepath, contentdir, config.siteurl)
   pagemeta.exportlink = file.get_exportlink(filepath, contentdir, config.paths.public_html)
   pagemeta.dirlink = file.get_permalink(filepath, contentdir, config.siteurl):match("(.*/)")

@@ -7,7 +7,7 @@ local file = require 'satelito.file'
 local template = require 'satelito.template'
 
 --- Build a page from markdown/lua to HTML
--- @name page.build
+-- @name page.make
 -- @param filepath a pathname to a markdown file
 -- @return a string that is an HTML code block
 -- @return a string that is a filepath

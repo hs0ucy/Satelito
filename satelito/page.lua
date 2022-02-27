@@ -12,7 +12,9 @@ local template = require 'satelito.template'
 -- @return a string that is an HTML code block
 -- @return a string that is a filepath
 
-function page.make(filemeta, templates)
+function page.make(filemeta, templates, exportpath)
+  -- Compile different parts of the page
+  local navigation = etlua.compile(file.read(template.find(templates, filemeta.navigation)))
   local head = etlua.compile(file.read(template.find(templates, filemeta.head)))
   local navigation = etlua.compile(file.read(template.find(templates, filemeta.navigation)))
   local post = etlua.compile(file.read(template.find(templates, filemeta.template)))
@@ -30,7 +32,7 @@ function page.make(filemeta, templates)
     )
   )
   -- Get the target location of the page
-  local html_path = filemeta.exportlink
+  local html_path = exportpath ~= nil and exportpath or filemeta.exportlink
 
   return html, html_path
 end

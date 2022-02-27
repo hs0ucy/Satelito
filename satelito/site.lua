@@ -47,9 +47,18 @@ function site.make(sitemap, templates, export, timestart)
         print(sitemap[i].title ..' PGE ' .. p)
         --print(inspect(paginated[p]))
         sitemap[i].children = paginated[p]
-      end
-    end
 
+        -- Make the page
+        html, html_path = page.make(sitemap[i], templates, sitemap[i].exportlink:match("(.*/)")..'pg'..p..'.html')
+
+        -- Export the page
+        if export then
+          file.export(html_path, html)
+        else
+          print(html)
+        end
+      end
+    else
     -- Make the page
     html, html_path = page.make(sitemap[i], templates)
 
@@ -58,6 +67,7 @@ function site.make(sitemap, templates, export, timestart)
       file.export(html_path, html)
     else
       print(html)
+    end
     end
 
     -- Feed

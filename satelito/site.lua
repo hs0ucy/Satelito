@@ -69,8 +69,6 @@ function site.make(sitemap, templates, export, timestart)
           print(html)
         end
       end
-
-      print(inspect(sitemap[i].pagination))
     else
     -- Make the page
     html, html_path = page.make(sitemap[i], templates)

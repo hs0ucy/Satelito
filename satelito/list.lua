@@ -7,18 +7,25 @@ local lfs = require 'lfs' -- luafilesystem
 local lume = require 'satelito.lib.lume.lume'
 
 -- Pagination
-function list.set_pagination(page_list, len)
-  local sliced_list = {}
-  local i = 1
+function list.set_pagination(pagelist, len)
+  local slicedlist = {}
+    local i = 1
 
-  while(i < #page_list) do
-    local j = i
+    while(i < #pagelist) do
+      local j
 
-    i = i + (len-1)
-    sliced_list[#sliced_list+1] = lume.slice(page_list, j, i)
-  end
+      if i == 1 then
+        j = 1
+        i = i + (len-1)
+      else
+        j = i + 1
+        i = i + len
+      end
 
-  return sliced_list
+      slicedlist[#slicedlist+1] = lume.slice(pagelist, j, i)
+    end
+
+    return slicedlist
 end
 
 -- Children

@@ -14,7 +14,6 @@ local template = require 'satelito.template'
 
 function page.make(filemeta, templates, exportpath)
   -- Compile different parts of the page
-  local navigation = etlua.compile(file.read(template.find(templates, filemeta.navigation)))
   local head = etlua.compile(file.read(template.find(templates, filemeta.head)))
   local navigation = etlua.compile(file.read(template.find(templates, filemeta.navigation)))
   local post = etlua.compile(file.read(template.find(templates, filemeta.template)))

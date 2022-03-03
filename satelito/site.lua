@@ -45,7 +45,7 @@ function site.make(sitemap, templates, export, timestart)
       sitemap[i].pagination.prefix = sitemap[i].pagination.prefix or 'pg-'
 
       -- Split page children by pagination limit
-      paginated = list.set_pagination(sitemap[i].children, sitemap[i].pagination.limit)
+      paginated = list.set_pagination(sitemap[i].collection or sitemap[i].children, sitemap[i].pagination.limit)
       -- Set the pagination length
       sitemap[i].pagination.length = #paginated
 

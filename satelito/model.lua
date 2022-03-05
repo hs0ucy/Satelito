@@ -9,6 +9,7 @@ local file = require 'satelito.file'
 local list = require 'satelito.list'
 local markdown = require 'discount' -- lua-discount
 local template = require 'satelito.template'
+local inspect = require 'inspect'
 
 function model.set(filepath, config, contentdir)
   local pagemeta = file.get_metafile(filepath) or {}
@@ -73,14 +74,6 @@ function model.set(filepath, config, contentdir)
   pagemeta.navigation = pagemeta.navigation or 'navigation'
   pagemeta.footer = pagemeta.footer or 'footer'
   pagemeta.feed = pagemeta.feed or 'feed.xml'
-
-  pagemeta.include = function(templatename)
-    -- Include a partial template and compile it
-    -- @usage <%- include("test-partial") %>
-    local inc = etlua.compile(file.read(template.find(templates, templatename)))
-
-    return inc(pagemeta)
-  end
 
   -- Include a partial template and compile it
   -- @usage <%- include("test-partial") %>

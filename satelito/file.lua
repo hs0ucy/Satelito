@@ -104,6 +104,11 @@ function file.is_index(filepath)
   return (file.get_basename(filepath) == 'index.md') or (file.get_basename(filepath) == 'index.html')
 end
 
+-- Check if the file is lua
+function file.is_lua(filepath)
+  return (mimetypes.guess(filepath) == 'text/x-lua')
+end
+
 function file.get_rellink(filepath, dirname)
   if  file.is_index(filepath) then
     return '/' .. file.get_dirname(file.get_relpath(filepath, dirname))

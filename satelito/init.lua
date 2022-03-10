@@ -122,7 +122,7 @@ if args['pipe'] then
   templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
 
   print('=> Making the web site ...')
-  return site.make(sitemap, templates, args['export'], timestart)
+  return site.make(sitemap, templates, args['export'], timestart, config)
 end
 
 -- Example: '$ satelito make --export'
@@ -168,7 +168,7 @@ if args['make'] then
     end
 
     print('=> Making the web site ...')
-    return site.make(sitemap, templates, args['export'], timestart)
+    return site.make(sitemap, templates, args['export'], timestart, config)
   else
     print('There is no "config.lua" here.')
     os.exit()

@@ -22,6 +22,8 @@ function model.set(filepath, config, contentdir)
   pagemeta.datetime = pagemeta.datetime or os.date('%H:%M:%S', lfs.attributes(filepath).change)
 
   -- Path properties
+  pagemeta.contentdir = contentdir
+  pagemeta.path = filepath
   pagemeta.relpath = file.get_relpath(filepath, contentdir)
   pagemeta.reldir = pagemeta.relpath:match("(.*/)")
 

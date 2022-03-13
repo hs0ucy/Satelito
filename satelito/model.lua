@@ -43,6 +43,7 @@ function model.set(filepath, config, contentdir)
 
   -- Unique page ID for the Atom feed
   pagemeta.id = 'tag:' .. config.siteurl:match('^%w+://([^/]+)') .. ',' .. pagemeta.date .. ':' .. pagemeta.rellink
+  pagemeta.idorder = pagemeta.rellinkdir .. time_created
 
   -- HTML content
   if file.is_markdown(filepath) then

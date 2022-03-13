@@ -36,36 +36,16 @@ function site.make(sitemap, templates, export, timestart, config)
     local feed_xml, feed_xml_path
     local paginated
 
+    sitemap[i].index = i
     sitemap[i].children = list.get_children(sitemap[i].list, sitemap, sitemap[i].asc)
     sitemap[i].collection = list.get_collection(sitemap[i].collection, sitemap, sitemap[i].asc)
 
-    -- Get a sequence of pages for sequential navigation
-    sitemap[i].sequence = function(seqname)
-      if config.sequence[seqname] then
-        local _sequence = {}
-        local seq = list.get_collection(config.sequence[seqname].scope, sitemap, config.sequence[seqname].asc or false)
+    if i > 1 then
+      sitemap[i].relprev = sitemap[i-1]
+    end
 
-        if seq then
-          _sequence.length = #seq
-          _sequence.current = lume.find(seq, sitemap[i])
-
-          if _sequence.current > 1 then
-            _sequence.relprev = seq[(_sequence.current - 1)]
-          end
-
-          if _sequence.current < _sequence.length then
-            _sequence.relnext = seq[(_sequence.current + 1)]
-          end
-
-          if config.sequence[seqname].divider then
-            _sequence.relup = math.ceil(_sequence.current / config.sequence[seqname].divider)
-          end
-
-          return _sequence
-        end
-      end
-
-      return
+    if i < #sitemap then
+      sitemap[i].relnext = sitemap[i+1]
     end
 
     -- If a pagination is requested

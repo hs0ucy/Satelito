@@ -12,13 +12,13 @@ local template = require 'satelito.template'
 -- @return a string that is an HTML code block
 -- @return a string that is a filepath
 
-function page.make(filemeta, templates, exportpath)
+function page.make(filemeta, exportpath)
   -- Compile different parts of the page
-  local head = etlua.compile(file.read(template.find(templates, filemeta.head)))
-  local navigation = etlua.compile(file.read(template.find(templates, filemeta.navigation)))
-  local post = etlua.compile(file.read(template.find(templates, filemeta.template)))
-  local footer = etlua.compile(file.read(template.find(templates, filemeta.footer)))
-  local layout = etlua.compile(file.read(template.find(templates, filemeta.layout)))
+  local head = etlua.compile(file.read(template.find(filemeta.templates, filemeta.head)))
+  local navigation = etlua.compile(file.read(template.find(filemeta.templates, filemeta.navigation)))
+  local post = etlua.compile(file.read(template.find(filemeta.templates, filemeta.template)))
+  local footer = etlua.compile(file.read(template.find(filemeta.templates, filemeta.footer)))
+  local layout = etlua.compile(file.read(template.find(filemeta.templates, filemeta.layout)))
 
   -- Then put them all together
   local html = layout(

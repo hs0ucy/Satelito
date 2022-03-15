@@ -2,7 +2,6 @@
 --
 local argparse = require 'argparse'
 local lfs = require 'lfs'
-local inspect = require 'inspect'
 --
 local lume = require 'satelito.lib.lume.lume'
 local model = require 'satelito.model'
@@ -102,8 +101,14 @@ if args['pipe'] then
           contentdir = lfs.currentdir() .. '/' .. config.paths.content
         end
 
+        -- Get the list of templates
+        if not templates then
+          print('=> Fetching the templates ...')
+          templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
+        end
+
         -- Get the meta of the file
-        local meta = model.set(filepath, config, contentdir)
+        local meta = model.set(filepath, lume.extend(config, {templates = templates}), contentdir)
 
         -- Add the meta of the file into the sitemap table
         if lume.count(sitemap) == 0 then
@@ -117,15 +122,11 @@ if args['pipe'] then
 
   print('=> '..lume.count(sitemap)..' content found')
 
-  -- Array of templates
-  print('=> Fetching the templates ...')
-  templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
-
   print('=> Making the web site ...')
 
   table.sort(sitemap, function(a, b) return a.idorder > b.idorder end)
 
-  return site.make(sitemap, templates, args['export'], timestart, config)
+  return site.make(sitemap, args['export'], timestart)
 end
 
 -- Make command
@@ -149,33 +150,36 @@ if args['make'] then
     -- Absolute path to the 'content/' directory
     local contentdir = lfs.currentdir() .. '/' .. config.paths.content
 
+    print('=> Fetching the templates ...')
+    templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
+
     print('=> Fetching the markdown and HTML content ...')
 
     for filepath in dirtree.get(contentdir) do
       if file.is_markdown(filepath) or file.is_html(filepath) then
-        local meta = model.set(filepath, config, contentdir)
+        local meta = model.set(filepath, lume.extend(config, {templates = templates}), contentdir)
 
         sitemap[#sitemap+1] = meta
       end
     end
 
     print('=> '..lume.count(sitemap)..' content found')
+    print('=> Making the web site ...')
 
-    -- Array of templates
-    print('=> Fetching the templates ...')
-    templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
+    -- Sort before make the website
+    table.sort(sitemap, function(a, b) return a.idorder > b.idorder end)
 
+    site.make(sitemap, args['export'], timestart)
+
+    -- Make and export the sitemap.xml
     if config.sitemapxml and args['export'] then
-      print('=> Making the sitemap.xml file ...')
-      local sitemapxml_xml, sitemapxml_xml_path = sitemapxml.make(sitemap, templates, config.paths.public_html)
+      local sitemapxml_xml, sitemapxml_xml_path = sitemapxml.make(
+        sitemap, templates, config.paths.public_html
+      )
       file.export(sitemapxml_xml_path, sitemapxml_xml)
     end
 
-    print('=> Making the web site ...')
-
-    table.sort(sitemap, function(a, b) return a.idorder > b.idorder end)
-
-    return site.make(sitemap, templates, args['export'], timestart, config)
+    return
   else
     print('There is no "config.lua" here.')
     os.exit()

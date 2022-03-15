@@ -9,12 +9,10 @@ local file = require 'satelito.file'
 local list = require 'satelito.list'
 local markdown = require 'discount' -- lua-discount
 local template = require 'satelito.template'
-local inspect = require 'inspect'
 
 function model.set(filepath, config, contentdir)
   local pagemeta = file.get_metafile(filepath) or {}
   local time_created
-  local templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
 
   -- If required properties are nil
   pagemeta.title = pagemeta.title or file.get_basename(filepath):match('(.+)%..*')
@@ -81,7 +79,7 @@ function model.set(filepath, config, contentdir)
   -- Include a partial template and compile it
   -- @usage <%- include("test-partial") %>
   pagemeta.include = function(templatename)
-    local inc = etlua.compile(file.read(template.find(templates, templatename)))
+    local inc = etlua.compile(file.read(template.find(config.templates, templatename)))
 
     return inc(pagemeta)
   end

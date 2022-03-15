@@ -9,7 +9,6 @@ local file = require 'satelito.file'
 local list = require 'satelito.list'
 local lume = require 'satelito.lib.lume.lume'
 local page = require 'satelito.page'
-local inspect = require 'inspect'
 
 --- From a filepath get the closest 'config.lua' by climbing the
 -- directory tree
@@ -30,15 +29,21 @@ function site.get_config(filepath)
 end
 
 -- Make the site
-function site.make(sitemap, templates, export, timestart, config)
+function site.make(sitemap, export, timestart)
   for i = 1, #sitemap do
     local html, html_path
     local feed_xml, feed_xml_path
     local paginated
 
     sitemap[i].index = i
-    sitemap[i].children = list.get_children(sitemap[i].list, sitemap, sitemap[i].asc)
-    sitemap[i].collection = list.get_collection(sitemap[i].collection, sitemap, sitemap[i].asc)
+
+    if sitemap[i].list ~= false and file.is_index(sitemap[i].path) then
+      sitemap[i].children = list.get_children(sitemap[i].list, sitemap, sitemap[i].asc)
+    end
+
+    if sitemap[i].collection then
+      sitemap[i].collection = list.get_collection(sitemap[i].collection, sitemap, sitemap[i].asc)
+    end
 
     if i > 1 then
       sitemap[i].relprev = sitemap[i-1]
@@ -68,11 +73,10 @@ function site.make(sitemap, templates, export, timestart, config)
         sitemap[i].pagination.current = p
         -- Make the pagination pages
         if p == 1 then
-          html, html_path = page.make(sitemap[i], templates)
+          html, html_path = page.make(sitemap[i])
         else
           html, html_path = page.make(
             sitemap[i],
-            templates,
             sitemap[i].exportlink:match("(.*/)")..sitemap[i].pagination.prefix..p..'.html'
           )
         end
@@ -86,7 +90,7 @@ function site.make(sitemap, templates, export, timestart, config)
 
     else
       -- Make the page
-      html, html_path = page.make(sitemap[i], templates)
+      html, html_path = page.make(sitemap[i])
 
       -- Export the page
       if export then
@@ -98,7 +102,7 @@ function site.make(sitemap, templates, export, timestart, config)
 
     -- Feed
     if file.is_index(sitemap[i].relpath) and export then
-      feed_xml, feed_xml_path = feed.make(sitemap[i], templates)
+      feed_xml, feed_xml_path = feed.make(sitemap[i])
       file.export(feed_xml_path, feed_xml)
     end
 
@@ -109,7 +113,11 @@ function site.make(sitemap, templates, export, timestart, config)
   end
 
   print('--------------------------------------------------------------------------')
-  print('Satelito built ' .. lume.count(sitemap) .. ' HTML page(s) in approximately ' .. os.difftime(os.time(), timestart) .. ' second(s).')
+  print(
+    'Satelito built '
+    ..lume.count(sitemap)..' HTML page(s) in approximately '
+    ..os.difftime(os.time(), timestart)..' second(s).'
+  )
 end
 
 return site

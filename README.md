@@ -20,6 +20,21 @@ So, through the use of Satelito you become familiar with a lightweight
 programming language, who has fast execution, and short learning
 curve.
 
+## Features
+
+* Make a static website from markdown (or HTML) files.
+* Satelito can also generate pages individually or by directory.
+* Automatically create lists of subpages, for all index pages.
+* Define page collections from directory name or page name.
+* Automatically creates Atom/RSS syndication files, for all index
+  pages.
+* Fast, a site with hundreds of pages can be generated in seconds.
+* Hackable thanks to the lua script which can be used directly in
+  templates or configuration files.
+* Automated creation of a sitemap.xml file.
+* Create paginations and sequential navigation.
+* Etc.
+
 ## Installation
 
 To install Satelito, you must have [Luarocks](https://luarocks.org/)

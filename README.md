@@ -25,7 +25,9 @@ curve.
 * Make a static website from markdown (or HTML) files.
 * Satelito can also generate pages individually or by directory.
 * Automatically create lists of subpages, for all index pages.
-* Define page collections from directory name or page name.
+* Define page
+  [collections](https://codeberg.org/hs0ucy/Satelito/wiki/Collection)
+  from directory name or page name.
 * Automatically creates Atom/RSS syndication files, for all index
   pages.
 * Fast, a site with hundreds of pages can be generated in seconds.

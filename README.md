@@ -35,7 +35,9 @@ curve](https://learnxinyminutes.com/docs/lua/).
 * Hackable thanks to the lua script which can be used directly in
   templates or configuration files.
 * Automated creation of a sitemap.xml file.
-* Create paginations and sequential navigation.
+* Create
+  [pagination](https://codeberg.org/hs0ucy/Satelito/wiki/Pagination)
+  with sequential navigation.
 * Etc.
 
 ## Installation

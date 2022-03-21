@@ -1,7 +1,7 @@
 package = "satelito"
 version = "dev-4"
 source = {
-    url = "https://codeberg.org/hs0ucy/Satelito/archive/Dev.4.0.tar.gz",
+    url = "git://soucy.cc/satelito.git",
     tag = "Dev.4.0"
 }
 description = {

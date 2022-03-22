@@ -1,6 +1,7 @@
 # Satelito
 
-[Beware! Satelito is under development, same for its documentation.]
+[Beware! Satelito is under development, same for its
+[documentation](https://codeberg.org/hs0ucy/Satelito/wiki).]
 
 Satelito is a static site generator (ssg) made with lua script.
 

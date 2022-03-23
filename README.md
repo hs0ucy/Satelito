@@ -91,8 +91,8 @@ the public_html folders:
         public_html = 'public_html/',
     }
 
-And the `mimetypes` subtable determine what kind of assets will be
-export in your website tree:
+And the `mimetypes` subtable determine what kind of *non-textual
+content* will be export in your website tree:
 
     mimetypes = {
         'image/svg+xml',

@@ -179,4 +179,4 @@ Search for all the markdown (or HTML) files of the first level with `find`:
 
 Watch change with `entr` to rebuild the project:
 
-    find ~/satelito-sample/ | entr -s 'find ~/satelito-sample/content | satelito pipe --export && echo "~/satelito-sample rebuilded at $(date +%T)"'
+    find ~/satelito-sample/ | entr -s 'satelito make --export && echo "Rebuilt at $(date +%T)"'

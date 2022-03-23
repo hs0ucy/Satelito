@@ -169,7 +169,7 @@ directly as input to `satelito` with the `pipe` command:
 
     find ~/satelito-sample/content | satelito pipe.
 
-Same thing but with `ag`:
+Same thing but with [`ag`](https://geoff.greer.fm/ag/):
 
     ag '' --markdown --html -l ~/satelito-sample/content | satelito pipe
 
@@ -177,6 +177,6 @@ Search for all the markdown (or HTML) files of the first level with `find`:
 
     find ~/satelito-sample/content -maxdepth 1 | satelito pipe.
 
-Watch change with `entr` to rebuild the project:
+Watch change with [`entr`](http://eradman.com/entrproject/) to rebuild the project:
 
     find ~/satelito-sample/ | entr -s 'satelito make --export && echo "Rebuilt at $(date +%T)"'

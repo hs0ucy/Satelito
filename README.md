@@ -61,9 +61,9 @@ To start a project you should use the `init` command:
 
 `$ satelito init`
 
-Then Satelito will `git clone` the
-[satelito-sample](https://soucy.cc/git/satelito-sample/files.html) in
-you `$HOME` directory.
+Then Satelito will `git clone` the [satelito
+sample](https://codeberg.org/hs0ucy/Satelito-sample) website in your
+`$HOME` directory.
 
 You should rename `~/satelito-sample` and edit `~/sample/config.lua`
 according to your needs.
@@ -102,6 +102,8 @@ export in your website tree:
         'application/pdf',
     }
 
+See an example of [a configuration file
+here](https://codeberg.org/hs0ucy/Satelito-sample/src/branch/master/config.lua).
 
 ### Also a page generator
 

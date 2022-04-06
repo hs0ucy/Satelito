@@ -180,3 +180,8 @@ Search for all the markdown (or HTML) files of the first level with `find`:
 Watch change with [`entr`](http://eradman.com/entrproject/) to rebuild the project:
 
     find ~/satelito-sample/ | entr -s 'satelito make --export && echo "Rebuilt at $(date +%T)"'
+
+## Theme
+
+There is no theme mechanism because it's not the goal to get in your
+way with that.

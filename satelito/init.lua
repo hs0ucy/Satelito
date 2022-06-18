@@ -1,6 +1,7 @@
 #!/usr/bin/env lua
 --
 local argparse = require 'argparse'
+local inspect = require 'inspect'
 local lfs = require 'lfs'
 --
 local lume = require 'satelito.lib.lume.lume'

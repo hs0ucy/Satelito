@@ -124,6 +124,7 @@ if args['pipe'] then
 
   print('=> Making the web site ...')
 
+  -- Sorting by alphanum
   table.sort(sitemap, function(a, b) return a.idorder > b.idorder end)
 
   return site.make(sitemap, args['export'], timestart)

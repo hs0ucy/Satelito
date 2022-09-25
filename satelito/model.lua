@@ -50,6 +50,11 @@ function model.set(filepath, config, contentdir)
     pagemeta.content = file.read(filepath)
   end
 
+  -- Summary
+  if  pagemeta.summary then
+    pagemeta.summary = markdown(pagemeta.summary)
+  end
+
   -- List (and Feed)
   if file.is_index(filepath) and pagemeta.list ~= false then
     pagemeta.list = file.get_collection(filepath, contentdir)

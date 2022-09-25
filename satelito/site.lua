@@ -28,8 +28,10 @@ function site.get_config(filepath)
   return site.get_config(dir_parent)
 end
 
--- Make the site
+-- Make the site (from the sitemap)
 function site.make(sitemap, export, timestart)
+  local duration
+
   for i = 1, #sitemap do
     local html, html_path
     local feed_xml, feed_xml_path
@@ -112,12 +114,12 @@ function site.make(sitemap, export, timestart)
     end
   end
 
+  duration = os.difftime(os.time(), timestart) > 0
+    and 'in approximately '..os.difftime(os.time(), timestart)..' second(s).'
+    or 'in less than 1 second.'
+
   print('--------------------------------------------------------------------------')
-  print(
-    'Satelito built '
-    ..lume.count(sitemap)..' HTML page(s) in approximately '
-    ..os.difftime(os.time(), timestart)..' second(s).'
-  )
+  print('Satelito built '..lume.count(sitemap)..' HTML page(s) '..duration)
 end
 
 return site

@@ -3,29 +3,30 @@ local list = {}
 --
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
+local inspect = require 'inspect'
 local lfs = require 'lfs' -- luafilesystem
 local lume = require 'satelito.lib.lume.lume'
 
 -- Pagination
 function list.set_pagination(pagelist, len)
   local slicedlist = {}
-    local i = 1
+  local i = 1
 
-    while(i < #pagelist) do
-      local j
+  while(i < #pagelist) do
+    local j
 
-      if i == 1 then
-        j = 1
-        i = i + (len-1)
-      else
-        j = i + 1
-        i = i + len
-      end
-
-      slicedlist[#slicedlist+1] = lume.slice(pagelist, j, i)
+    if i == 1 then
+      j = 1
+      i = i + (len-1)
+    else
+      j = i + 1
+      i = i + len
     end
 
-    return slicedlist
+    slicedlist[#slicedlist+1] = lume.slice(pagelist, j, i)
+  end
+
+  return slicedlist
 end
 
 -- Children
@@ -57,6 +58,7 @@ function list.get_collection(collection, sitemap, asc)
     local collection_list = {}
     local contentdir = lfs.currentdir()..'/'..sitemap[1].paths.content
 
+
     for i = 1, #collection do
       if lfs.attributes(contentdir..collection[i]).mode == 'directory' then
         collection_list[#collection_list+1] = file.get_collection(contentdir..collection[i], contentdir)
@@ -69,6 +71,10 @@ function list.get_collection(collection, sitemap, asc)
   end
 
   return
+end
+
+function list.set_collection(collection, sitemap, asc)
+  print(collection, inspect(sitemap), asc)
 end
 
 -- Archives

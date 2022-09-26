@@ -1,6 +1,7 @@
 -- @module site
 local site = {}
 --
+local inspect = require 'inspect'
 local lfs = require 'lfs'
 --
 local assets = require 'satelito.assets'
@@ -45,6 +46,13 @@ function site.make(sitemap, export, timestart)
 
     if sitemap[i].collection then
       sitemap[i].collection = list.get_collection(sitemap[i].collection, sitemap, sitemap[i].asc)
+    end
+
+    if sitemap[i].collection and not sitemap[i].list then
+      --print(inspect(file.get_collection(sitemap[i].path, sitemap[i].contentdir)))
+      --print(inspect(sitemap[i].collection))
+      print(sitemap[i].contentdir, sitemap[i].path)
+      print(inspect(args))
     end
 
     if i > 1 then

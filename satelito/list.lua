@@ -58,7 +58,6 @@ function list.get_collection(collection, sitemap, asc)
     local collection_list = {}
     local contentdir = lfs.currentdir()..'/'..sitemap[1].paths.content
 
-
     for i = 1, #collection do
       if lfs.attributes(contentdir..collection[i]).mode == 'directory' then
         collection_list[#collection_list+1] = file.get_collection(contentdir..collection[i], contentdir)
@@ -71,10 +70,6 @@ function list.get_collection(collection, sitemap, asc)
   end
 
   return
-end
-
-function list.set_collection(collection, sitemap, asc)
-  print(collection, inspect(sitemap), asc)
 end
 
 -- Archives

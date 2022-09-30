@@ -20,7 +20,7 @@ local parser = argparse()
   :name 'satelito'
   :description 'Satelito is a static site generator in lua script.'
   :epilog 'For more info, see https://soucy.cc/git/satelito/file/README.md.html'
---local args
+local args
 
 -- Set 'init' command
 init = parser:command('init', 'Init the sample website in your $HOME folder.')
@@ -61,7 +61,7 @@ if args['init'] then
   return
 end
 
--- Example: '$ find site/content/ -name "*.md" | satelito pipe'
+-- Example: '$ find site/content/ | satelito pipe'
 if args['pipe'] then
   local configpath = false
   local config = false
@@ -111,6 +111,26 @@ if args['pipe'] then
         -- Get the meta of the file
         local meta = model.set(filepath, lume.extend(config, {templates = templates}), contentdir)
 
+        -- Collection
+        -- Get the files of a collection (only for the pipe command)
+        if meta.collection and type(meta.collection) == 'table' then
+          for i = 1, #meta.collection do
+            if lfs.attributes(contentdir..meta.collection[i]).mode == 'directory' then
+              for collectable in dirtree.get(contentdir..meta.collection[i]) do
+                if file.is_content(collectable) and file.get_metafile(collectable) then
+                  sitemap[#sitemap+1] = model.set(collectable, lume.extend(config, {templates = templates}), contentdir)
+                end
+              end
+            else
+              if file.is_content(contentdir..meta.collection[i])
+                and file.get_metafile(contentdir..meta.collection[i])
+              then
+                sitemap[#sitemap+1] = model.set(contentdir..meta.collection[i], lume.extend(config, {templates = templates}), contentdir)
+              end
+            end
+          end
+        end
+
         -- Add the meta of the file into the sitemap table
         if lume.count(sitemap) == 0 then
           print('=> Fetching the markdown and HTML content ...')
@@ -126,7 +146,7 @@ if args['pipe'] then
   print('=> Making the web site ...')
 
   -- Sorting by alphanum
-  table.sort(sitemap, function(a, b) return a.idorder > b.idorder end)
+  table.sort(lume.unique(sitemap), function(a, b) return a.idorder > b.idorder end)
 
   return site.make(sitemap, args['export'], timestart)
 end
@@ -169,7 +189,7 @@ if args['make'] then
     print('=> Making the web site ...')
 
     -- Sort before make the website
-    table.sort(sitemap, function(a, b) return a.idorder > b.idorder end)
+    table.sort(lume.unique(sitemap), function(a, b) return a.idorder > b.idorder end)
 
     site.make(sitemap, args['export'], timestart)
 

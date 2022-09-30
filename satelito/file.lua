@@ -104,6 +104,12 @@ function file.is_index(filepath)
   return (file.get_basename(filepath) == 'index.md') or (file.get_basename(filepath) == 'index.html')
 end
 
+-- Check if the file is content (markdown or html)
+function file.is_content(filepath)
+  assert(filepath, filepath..' does not exists')
+  return (mimetypes.guess(filepath) == 'text/x-markdown') or (mimetypes.guess(filepath) == 'text/html')
+end
+
 -- Check if the file is lua
 function file.is_lua(filepath)
   return (mimetypes.guess(filepath) == 'text/x-lua')

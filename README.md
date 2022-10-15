@@ -49,7 +49,7 @@ and [Git](https://git-scm.com/) on your computer:
 
 Then in your terminal:
 
-    luarocks install --server=https://luarocks.org/dev satelito --local
+    luarocks install satelito --local
 
 If the installation went successfully you can test Satelito by invoking the help page:
 

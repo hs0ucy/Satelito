@@ -86,7 +86,7 @@ function model.set(filepath, config, contentdir)
   pagemeta.include = function(templatename)
     local inc = etlua.compile(file.read(template.find(config.templates, templatename)))
 
-    return inc(pagemeta)
+    return inc(lume.extend({}, config, pagemeta))
   end
 
   return lume.extend({}, config, pagemeta)

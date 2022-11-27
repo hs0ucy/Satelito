@@ -63,14 +63,11 @@ function model.set(filepath)
   -- List (and Feed)
   if file.is_index(filepath) and pagedata.list ~= false then
     pagedata.list = file.get_collection(filepath, contentdir)
-
-    print(inspect(file.get_collection(filepath, contentdir)))
   end
-
 
   -- Archives
   if pagedata.archives then
-      pagedata.archives_children = list.get_archives(contentdir)
+    pagedata.archives_children = list.get_archives(contentdir)
   end
 
   -- Tags

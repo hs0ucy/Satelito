@@ -154,6 +154,18 @@ if args['pipe'] then
     end
   end
 
+  if lume.count(sitedata) == 1 and file.is_index(sitedata[1].path) then
+    print([[
+      WARNING!
+
+      The only page your about to build is an index page. In this case
+      you better to pipe the folder if this page is a list for other
+      pages.
+
+      Otherwise some of your content might be missing.
+      ]])
+  end
+
   print('=> '..lume.count(sitedata)..' content found')
   print('=> Making the web site ...')
 

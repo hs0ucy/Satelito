@@ -46,9 +46,9 @@ function site.make(sitedata)
       sitedata[i].children = list.get_children(sitedata[i].list, sitedata, sitedata[i].asc)
     end
 
-    if sitedata[i].collection then
-      sitedata[i].collection = list.get_collection(sitedata[i].collection, sitedata, sitedata[i].asc)
-    end
+    -- if sitedata[i].collection and sitedata[i].collection_list then
+    --   sitedata[i].collection = list.get_children(sitedata[i].collection_list, sitedata, sitedata[i].asc)
+    -- end
 
     if i > 1 then
       sitedata[i].relprev = sitedata[i-1]

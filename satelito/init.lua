@@ -124,24 +124,17 @@ if args['pipe'] then
     if file.is_content(filepath) then
       -- Get the pagedata of the file
       local pagedata = model.set(filepath)
+      local collection_data = {}
+
+      --
+      -- List
+      --
 
       -- Collection
       -- Get the files of a collection (only for the pipe command)
-      if pagedata.collection and type(pagedata.collection) == 'table' then
-        for i = 1, #pagedata.collection do
-          if lfs.attributes(contentdir..pagedata.collection[i]).mode == 'directory' then
-            for collectable in dirtree.get(contentdir..pagedata.collection[i]) do
-              if file.is_content(collectable) and file.get_metafile(collectable) then
-                sitedata[#sitedata+1] = model.set(collectable)
-              end
-            end
-          else
-            if file.is_content(contentdir..pagedata.collection[i])
-              and file.get_metafile(contentdir..pagedata.collection[i])
-            then
-              sitedata[#sitedata+1] = model.set(contentdir..pagedata.collection[i])
-            end
-          end
+      if pagedata.collection and pagedata.collection_list then
+        for i = 1, #pagedata.collection_list do
+          collection_data[#collection_data+1] = model.set(contentdir..pagedata.collection_list[i])
         end
       end
 
@@ -151,6 +144,7 @@ if args['pipe'] then
       end
 
       sitedata[#sitedata+1] = pagedata
+      lume.extend(sitedata, collection_data)
     end
   end
 
@@ -168,6 +162,9 @@ if args['pipe'] then
 
   print('=> '..lume.count(sitedata)..' content found')
   print('=> Making the web site ...')
+
+  local count_test = lume.count(lume.unique(sitedata))
+  print(count_test)
 
   -- Sorting by alphanum
   table.sort(lume.unique(sitedata), function(a, b) return a.idorder > b.idorder end)

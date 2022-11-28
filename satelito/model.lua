@@ -62,7 +62,13 @@ function model.set(filepath)
 
   -- List (and Feed)
   if file.is_index(filepath) and pagedata.list ~= false then
-    pagedata.list = file.get_collection(filepath, contentdir)
+    pagedata.list = file.get_list(filepath, contentdir)
+  end
+
+  -- Collection
+  -- File list
+  if pagedata.collection then
+    pagedata.collection_list = file.get_collection(pagedata.collection)
   end
 
   -- Archives

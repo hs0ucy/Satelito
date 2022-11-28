@@ -29,7 +29,7 @@ function list.set_pagination(pagelist, len)
   return slicedlist
 end
 
--- Children
+-- Get children contents
 function list.get_children(children_list, sitemap, asc)
   local children = {}
 
@@ -51,25 +51,6 @@ function list.get_children(children_list, sitemap, asc)
   end
 
   return children
-end
-
-function list.get_collection(collection, sitemap, asc)
-  if collection and type(collection) == 'table' then
-    local collection_list = {}
-    local contentdir = lfs.currentdir()..'/'..sitemap[1].paths.content
-
-    for i = 1, #collection do
-      if lfs.attributes(contentdir..collection[i]).mode == 'directory' then
-        collection_list[#collection_list+1] = file.get_collection(contentdir..collection[i], contentdir)
-      else
-        collection_list[#collection_list+1] = { collection[i] }
-      end
-    end
-
-    return list.get_children(lume.concat(table.unpack(collection_list)), sitemap, asc)
-  end
-
-  return
 end
 
 -- Archives

@@ -123,13 +123,13 @@ function file.get_rellink(filepath, dirname)
   end
 end
 
---
-function file.get_collection(filepath, dirname)
+-- Get a list of relative children paths from a filepath
+function file.get_list(filepath, dirname)
   local collection = {}
 
   for subfilepath in dirtree.get(file.get_dirname(filepath)) do
     if subfilepath
-      and (file.is_markdown(subfilepath) or file.is_html(subfilepath))
+      and file.is_content(subfilepath)
       and not file.is_index(subfilepath)
     then
       collection[#collection+1] = file.get_relpath(subfilepath, dirname)
@@ -137,6 +137,26 @@ function file.get_collection(filepath, dirname)
   end
 
   return collection
+end
+
+-- Get a table collection of contents
+function file.get_collection(collection)
+  if collection and type(collection) == 'table' then
+    local collection_list = {}
+    local contentdir = _G.Satelito.contentdir
+
+    for i = 1, #collection do
+      if lfs.attributes(contentdir..collection[i]).mode == 'directory' then
+        collection_list[#collection_list+1] = file.get_list(contentdir..collection[i], contentdir)
+      else
+        collection_list[#collection_list+1] = { collection[i] }
+      end
+    end
+
+    return lume.concat(table.unpack(collection_list))
+  end
+
+  return
 end
 
 -- Create a dirtree

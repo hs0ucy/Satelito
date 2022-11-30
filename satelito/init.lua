@@ -166,5 +166,5 @@ if args['make'] then
   -- Sort before make the website
   table.sort(lume.unique(sitedata), function(a, b) return a.idorder > b.idorder end)
 
-  return site.make(sitedata, args['export'])
+  return site.make(sitedata)
 end

@@ -10,6 +10,7 @@ local file = require 'satelito.file'
 local list = require 'satelito.list'
 local lume = require 'satelito.lib.lume.lume'
 local page = require 'satelito.page'
+local sitemapxml = require 'satelito.sitemapxml'
 
 --- From a filepath get the closest 'config.lua' by climbing the
 -- directory tree
@@ -29,58 +30,79 @@ function site.get_config(filepath)
   return site.get_config(dir_parent)
 end
 
--- Make the site (from the sitemap)
-function site.make(sitemap, export, timestart)
+-- Make the site (from the sitedata)
+function site.make(sitedata)
   local duration
+  local config = _G.Satelito.config
+  local contentdir = _G.Satelito.contentdir
+  local export = _G.Satelito.args['export']
+  local make = _G.Satelito.args['make']
+  local publicdir = _G.Satelito.publicdir
+  local templates = _G.Satelito.templates
+  local timestart = _G.Satelito.timestart
 
-  for i = 1, #sitemap do
+  for i = 1, #sitedata do
     local html, html_path
     local feed_xml, feed_xml_path
     local paginated
 
-    sitemap[i].index = i
+    sitedata[i].index = i
 
-    if sitemap[i].list ~= false and file.is_index(sitemap[i].path) then
-      sitemap[i].children = list.get_children(sitemap[i].list, sitemap, sitemap[i].asc)
+    -- Lists
+    -- Subpages from the actual index page
+    if sitedata[i].list ~= false and file.is_index(sitedata[i].path) then
+      sitedata[i].children = list.get_children(sitedata[i].list, sitedata, sitedata[i].asc)
     end
 
-    if sitemap[i].collection then
-      sitemap[i].collection = list.get_collection(sitemap[i].collection, sitemap, sitemap[i].asc)
+    -- Collections
+    -- Group of pages from specific relpaths
+    if sitedata[i].collection and sitedata[i].collection_list then
+      sitedata[i].collection = list.get_children(sitedata[i].collection_list, sitedata, sitedata[i].asc)
+    end
+
+    -- Archives
+    if sitedata[i].archives then
+      sitedata[i].archives_children = list.get_archives(contentdir)
+    end
+
+    -- Tags
+    if sitedata[i].tags then
+      sitedata[i].tags_children = list.get_tags(contentdir)
     end
 
     if i > 1 then
-      sitemap[i].relprev = sitemap[i-1]
+      sitedata[i].relprev = sitedata[i-1]
     end
 
-    if i < #sitemap then
-      sitemap[i].relnext = sitemap[i+1]
+    if i < #sitedata then
+      sitedata[i].relnext = sitedata[i+1]
     end
 
     -- If a pagination is requested
-    if sitemap[i].pagination and file.is_index(sitemap[i].relpath) then
+    if sitedata[i].pagination and file.is_index(sitedata[i].relpath) then
       print('=> A pagination is requested ...')
 
-      sitemap[i].pagination.limit = sitemap[i].pagination.limit or 6
-      sitemap[i].pagination.prefix = sitemap[i].pagination.prefix or 'pg-'
+      sitedata[i].pagination.limit = sitedata[i].pagination.limit or 6
+      sitedata[i].pagination.prefix = sitedata[i].pagination.prefix or 'pg-'
 
       -- Split page children by pagination limit
-      paginated = list.set_pagination(sitemap[i].collection or sitemap[i].children, sitemap[i].pagination.limit)
+      paginated = list.set_pagination(sitedata[i].collection or sitedata[i].children, sitedata[i].pagination.limit)
 
       -- Set the pagination length
-      sitemap[i].pagination.length = #paginated
+      sitedata[i].pagination.length = #paginated
 
       print('=> Making the pagination pages ...')
 
       for p = 1, #paginated do
-        sitemap[i].children = paginated[p]
-        sitemap[i].pagination.current = p
+        sitedata[i].children = paginated[p]
+        sitedata[i].pagination.current = p
         -- Make the pagination pages
         if p == 1 then
-          html, html_path = page.make(sitemap[i])
+          html, html_path = page.make(sitedata[i])
         else
           html, html_path = page.make(
-            sitemap[i],
-            sitemap[i].exportlink:match("(.*/)")..sitemap[i].pagination.prefix..p..'.html'
+            sitedata[i],
+            sitedata[i].exportlink:match("(.*/)")..sitedata[i].pagination.prefix..p..'.html'
           )
         end
         -- Export the pagination pages
@@ -93,7 +115,7 @@ function site.make(sitemap, export, timestart)
 
     else
       -- Make the page
-      html, html_path = page.make(sitemap[i])
+      html, html_path = page.make(sitedata[i])
 
       -- Export the page
       if export then
@@ -104,15 +126,24 @@ function site.make(sitemap, export, timestart)
     end
 
     -- Feed
-    if file.is_index(sitemap[i].relpath) and export then
-      feed_xml, feed_xml_path = feed.make(sitemap[i])
+    if file.is_index(sitedata[i].relpath) and export then
+      feed_xml, feed_xml_path = feed.make(sitedata[i])
       file.export(feed_xml_path, feed_xml)
     end
 
     -- Copy assets to the public_html/ folder
     if export then
-      assets.export(sitemap[i])
+      assets.export(sitedata[i])
     end
+  end
+
+  -- Make and export the sitemap.xml
+  if config.sitemapxml and make and export then
+    local sitemapxml_xml, sitemapxml_xml_path = sitemapxml.make(
+      sitedata, templates, publicdir
+    )
+
+    file.export(sitemapxml_xml_path, sitemapxml_xml)
   end
 
   duration = os.difftime(os.time(), timestart) > 0
@@ -120,7 +151,7 @@ function site.make(sitemap, export, timestart)
     or 'in less than 1 second.'
 
   print('--------------------------------------------------------------------------')
-  print('Satelito built '..lume.count(sitemap)..' HTML page(s) '..duration)
+  print('Satelito built '..lume.count(sitedata)..' HTML page(s) '..duration)
 end
 
 return site

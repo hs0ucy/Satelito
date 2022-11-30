@@ -3,8 +3,7 @@ local list = {}
 --
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
-local inspect = require 'inspect'
-local lfs = require 'lfs' -- luafilesystem
+local model = require 'satelito.model'
 local lume = require 'satelito.lib.lume.lume'
 
 -- Pagination
@@ -29,16 +28,24 @@ function list.set_pagination(pagelist, len)
   return slicedlist
 end
 
--- Children
-function list.get_children(children_list, sitemap, asc)
+-- Get children contents
+function list.get_children(children_list, sitedata, asc)
   local children = {}
+  local relpaths = {}
+  local contentdir = _G.Satelito.contentdir
 
   if children_list then
-    for i = 1, #sitemap do
-      local is_child = lume.find(children_list, sitemap[i].relpath)
+    for i = 1, #sitedata do
+      relpaths[#relpaths+1] = sitedata[i].relpath
+    end
 
-      if is_child then
-        children[#children+1] = sitemap[i]
+    for i = 1, #children_list do
+      local is_exists = lume.find(relpaths, children_list[i])
+
+      if is_exists then
+        children[#children+1] = sitedata[is_exists]
+      else
+        children[#children+1] = model.set(contentdir..children_list[i])
       end
     end
 
@@ -51,25 +58,6 @@ function list.get_children(children_list, sitemap, asc)
   end
 
   return children
-end
-
-function list.get_collection(collection, sitemap, asc)
-  if collection and type(collection) == 'table' then
-    local collection_list = {}
-    local contentdir = lfs.currentdir()..'/'..sitemap[1].paths.content
-
-    for i = 1, #collection do
-      if lfs.attributes(contentdir..collection[i]).mode == 'directory' then
-        collection_list[#collection_list+1] = file.get_collection(contentdir..collection[i], contentdir)
-      else
-        collection_list[#collection_list+1] = { collection[i] }
-      end
-    end
-
-    return list.get_children(lume.concat(table.unpack(collection_list)), sitemap, asc)
-  end
-
-  return
 end
 
 -- Archives

@@ -8,7 +8,6 @@ local lume = require 'satelito.lib.lume.lume'
 local model = require 'satelito.model'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
-local sitemapxml = require 'satelito.sitemapxml'
 local site = require 'satelito.site'
 --
 local init
@@ -36,6 +35,47 @@ exec:argument 'bin name'
 
 args = parser:parse()
 
+-- Started
+print('=> Satelito is here ...')
+
+-------------
+-- GLOBALS --
+-------------
+
+-- Set the Satelito global table
+_G.Satelito = {}
+_G.Satelito.timestart = os.time()
+
+-- Put config.lua in a table
+print('=> Fetching the configuration file content ...')
+_G.Satelito.config = dofile(site.get_config(lfs.currentdir()..'/'))
+
+-- Change current directory for the config.lua's directory
+print('=> Moving where the site configuration file is located ...')
+lfs.chdir(file.get_dirname(site.get_config(lfs.currentdir()..'/')))
+
+-- Then add the current directory to the package.path
+package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
+
+-- Get the absolute path for the 'content' directory
+_G.Satelito.contentdir = lfs.currentdir()..'/'.._G.Satelito.config.paths.content
+
+-- Get the absolute path for the 'public_html' directory
+_G.Satelito.publicdir = lfs.currentdir()..'/'.._G.Satelito.config.paths.public_html
+
+-- Get the list of templates
+print('=> Fetching the templates ...')
+_G.Satelito.templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. _G.Satelito.config.paths.templates))
+
+-- Get the arguments
+_G.Satelito.args = args
+
+--print(inspect(_G.Satelito))
+
+----------
+-- EXEC --
+----------
+
 if args['exec'] then
   package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
 
@@ -47,6 +87,11 @@ if args['exec'] then
 
 end
 
+----------
+-- INIT --
+----------
+
+-- Initialize the satelito sample site in $HOME
 -- Example '$ satelito init'
 if args['init'] then
   os.execute('mkdir ~/satelito-sample')
@@ -61,149 +106,65 @@ if args['init'] then
   return
 end
 
+----------
+-- PIPE --
+----------
+
+-- Pipe stdout into satelito
 -- Example: '$ find site/content/ | satelito pipe'
 if args['pipe'] then
-  local configpath = false
-  local config = false
-  local contentdir = false
-  local sitemap = {}
-  local templates
-  local timestart = os.time()
-
-  print('=> Satelito is on ...')
+  local sitedata = {}
 
   for filepath in (io.lines()) do
-    if file.is_markdown(filepath) or file.is_html(filepath) then
-      -- Get the site configuration's path
-      if not configpath then
-        print('=> Searching for the nearest config.lua ...')
-        configpath = site.get_config(filepath)
+    if file.is_content(filepath) then
+      -- Get the pagedata of the file
+      local pagedata = model.set(filepath)
+
+      -- Add the pagedata of the file into the sitedata table
+      if lume.count(sitedata) == 0 then
+        print('=> Fetching the markdown and HTML content ...')
       end
 
-      -- Change the current directory to the config's directory
-      if lfs.currentdir()..'/' ~= file.get_dirname(configpath) then
-        print('=> Moving where the configuration file is located ...')
-        lfs.chdir(file.get_dirname(configpath))
-      end
-
-      -- If the site configuration file exists
-      if file.exists(configpath) then
-        -- Add the currentdir to the package.path
-        package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
-
-        -- Set config.lua in a table
-        if not config then
-          print('=> Fetching the configuration file content ...')
-          config = require 'config'
-        end
-
-        -- Absolute path to the 'content/' directory
-        if not contentdir then
-          contentdir = lfs.currentdir() .. '/' .. config.paths.content
-        end
-
-        -- Get the list of templates
-        if not templates then
-          print('=> Fetching the templates ...')
-          templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
-        end
-
-        -- Get the meta of the file
-        local meta = model.set(filepath, lume.extend(config, {templates = templates}), contentdir)
-
-        -- Collection
-        -- Get the files of a collection (only for the pipe command)
-        if meta.collection and type(meta.collection) == 'table' then
-          for i = 1, #meta.collection do
-            if lfs.attributes(contentdir..meta.collection[i]).mode == 'directory' then
-              for collectable in dirtree.get(contentdir..meta.collection[i]) do
-                if file.is_content(collectable) and file.get_metafile(collectable) then
-                  sitemap[#sitemap+1] = model.set(collectable, lume.extend(config, {templates = templates}), contentdir)
-                end
-              end
-            else
-              if file.is_content(contentdir..meta.collection[i])
-                and file.get_metafile(contentdir..meta.collection[i])
-              then
-                sitemap[#sitemap+1] = model.set(contentdir..meta.collection[i], lume.extend(config, {templates = templates}), contentdir)
-              end
-            end
-          end
-        end
-
-        -- Add the meta of the file into the sitemap table
-        if lume.count(sitemap) == 0 then
-          print('=> Fetching the markdown and HTML content ...')
-        end
-
-        sitemap[#sitemap+1] = meta
-      end
+      sitedata[#sitedata+1] = pagedata
     end
   end
 
-  print('=> '..lume.count(sitemap)..' content found')
-
+  print('=> '..lume.count(sitedata)..' content found')
   print('=> Making the web site ...')
 
   -- Sorting by alphanum
-  table.sort(lume.unique(sitemap), function(a, b) return a.idorder > b.idorder end)
+  table.sort(lume.unique(sitedata), function(a, b) return a.idorder > b.idorder end)
 
-  return site.make(sitemap, args['export'], timestart)
+  return site.make(sitedata)
 end
+
+----------
+-- MAKE --
+----------
 
 -- Make command
 -- Example: '$ satelito make --export'
 if args['make'] then
-  local config
-  local templates
-  local timestart = os.time()
-  local sitemap = {}
+  local config = _G.Satelito.config;
+  local contentdir = _G.Satelito.contentdir
+  local templates = _G.Satelito.templates
+  local sitedata = {}
 
-  print('=> Satelito is on ...')
+  print('=> Fetching the markdown and HTML content ...')
 
-  if file.exists('config.lua') then
-    -- Add the currentdir to the package.path
-    package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
+  for filepath in dirtree.get(contentdir) do
+    if file.is_content(filepath) then
+      local pagedata = model.set(filepath)
 
-    -- Set config.lua in a table
-    print('=> Fetching the configuration file content ...')
-    config = require 'config'
-
-    -- Absolute path to the 'content/' directory
-    local contentdir = lfs.currentdir() .. '/' .. config.paths.content
-
-    print('=> Fetching the templates ...')
-    templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. config.paths.templates))
-
-    print('=> Fetching the markdown and HTML content ...')
-
-    for filepath in dirtree.get(contentdir) do
-      if file.is_markdown(filepath) or file.is_html(filepath) then
-        local meta = model.set(filepath, lume.extend(config, {templates = templates}), contentdir)
-
-        sitemap[#sitemap+1] = meta
-      end
+      sitedata[#sitedata+1] = pagedata
     end
-
-    print('=> '..lume.count(sitemap)..' content found')
-    print('=> Making the web site ...')
-
-    -- Sort before make the website
-    table.sort(lume.unique(sitemap), function(a, b) return a.idorder > b.idorder end)
-
-    site.make(sitemap, args['export'], timestart)
-
-    -- Make and export the sitemap.xml
-    if config.sitemapxml and args['export'] then
-      local sitemapxml_xml, sitemapxml_xml_path = sitemapxml.make(
-        sitemap, templates, config.paths.public_html
-      )
-      file.export(sitemapxml_xml_path, sitemapxml_xml)
-    end
-
-    return
-  else
-    print('There is no "config.lua" here.')
-    os.exit()
   end
+
+  print('=> '..lume.count(sitedata)..' content found')
+  print('=> Making the web site ...')
+
+  -- Sort before make the website
+  table.sort(lume.unique(sitedata), function(a, b) return a.idorder > b.idorder end)
+
+  return site.make(sitedata, args['export'])
 end

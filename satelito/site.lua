@@ -34,6 +34,7 @@ function site.make(sitedata)
   local duration
   local export = _G.Satelito.args['export']
   local timestart = _G.Satelito.timestart
+  local contentdir = _G.Satelito.contentdir
 
   for i = 1, #sitedata do
     local html, html_path
@@ -46,9 +47,19 @@ function site.make(sitedata)
       sitedata[i].children = list.get_children(sitedata[i].list, sitedata, sitedata[i].asc)
     end
 
-    -- if sitedata[i].collection and sitedata[i].collection_list then
-    --   sitedata[i].collection = list.get_children(sitedata[i].collection_list, sitedata, sitedata[i].asc)
-    -- end
+    if sitedata[i].collection and sitedata[i].collection_list then
+      sitedata[i].collection = list.get_children(sitedata[i].collection_list, sitedata, sitedata[i].asc)
+    end
+
+    -- Archives
+    if sitedata[i].archives then
+      sitedata[i].archives_children = list.get_archives(contentdir)
+    end
+
+    -- Tags
+    if sitedata[i].tags then
+      sitedata[i].tags_children = list.get_tags(contentdir)
+    end
 
     if i > 1 then
       sitedata[i].relprev = sitedata[i-1]

@@ -2,12 +2,10 @@
 local model = {}
 --
 local etlua = require 'etlua'
-local inspect = require 'inspect'
 local lfs = require 'lfs' -- luafilesystem
 local lume = require 'satelito.lib.lume.lume'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
-local list = require 'satelito.list'
 local markdown = require 'discount' -- lua-discount
 local template = require 'satelito.template'
 
@@ -69,16 +67,6 @@ function model.set(filepath)
   -- File list
   if pagedata.collection then
     pagedata.collection_list = file.get_collection(pagedata.collection)
-  end
-
-  -- Archives
-  if pagedata.archives then
-    pagedata.archives_children = list.get_archives(contentdir)
-  end
-
-  -- Tags
-  if pagedata.tags then
-    pagedata.tags_children = list.get_tags(contentdir)
   end
 
   -- Change the language for a specific content

@@ -117,26 +117,12 @@ end
 -- Pipe stdout into satelito
 -- Example: '$ find site/content/ | satelito pipe'
 if args['pipe'] then
-  local contentdir = _G.Satelito.contentdir
   local sitedata = {}
 
   for filepath in (io.lines()) do
     if file.is_content(filepath) then
       -- Get the pagedata of the file
       local pagedata = model.set(filepath)
-      local collection_data = {}
-
-      --
-      -- List
-      --
-
-      -- Collection
-      -- Get the files of a collection (only for the pipe command)
-      if pagedata.collection and pagedata.collection_list then
-        for i = 1, #pagedata.collection_list do
-          collection_data[#collection_data+1] = model.set(contentdir..pagedata.collection_list[i])
-        end
-      end
 
       -- Add the pagedata of the file into the sitedata table
       if lume.count(sitedata) == 0 then
@@ -144,27 +130,11 @@ if args['pipe'] then
       end
 
       sitedata[#sitedata+1] = pagedata
-      lume.extend(sitedata, collection_data)
     end
-  end
-
-  if lume.count(sitedata) == 1 and file.is_index(sitedata[1].path) then
-    print([[
-      WARNING!
-
-      The only page your about to build is an index page. In this case
-      you better to pipe the folder if this page is a list for other
-      pages.
-
-      Otherwise some of your content might be missing.
-      ]])
   end
 
   print('=> '..lume.count(sitedata)..' content found')
   print('=> Making the web site ...')
-
-  local count_test = lume.count(lume.unique(sitedata))
-  print(count_test)
 
   -- Sorting by alphanum
   table.sort(lume.unique(sitedata), function(a, b) return a.idorder > b.idorder end)

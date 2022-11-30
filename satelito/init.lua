@@ -8,14 +8,12 @@ local lume = require 'satelito.lib.lume.lume'
 local model = require 'satelito.model'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
-local sitemapxml = require 'satelito.sitemapxml'
 local site = require 'satelito.site'
 --
 local init
 local pipe
 local make
 local exec
-local test
 
 local parser = argparse()
   :name 'satelito'
@@ -35,12 +33,10 @@ make:flag('-e --export', 'Export the outputed HTML in the *config.paths.public_h
 exec = parser:command('exec', 'Execute a script frome the bin directory')
 exec:argument 'bin name'
 
-test = parser:command('test', '')
-
 args = parser:parse()
 
 -- Started
-print('=> Satelito is on ...')
+print('=> Satelito is here ...')
 
 -------------
 -- GLOBALS --
@@ -170,16 +166,5 @@ if args['make'] then
   -- Sort before make the website
   table.sort(lume.unique(sitedata), function(a, b) return a.idorder > b.idorder end)
 
-  site.make(sitedata, args['export'])
-
-  -- Make and export the sitemap.xml
-  if config.sitemapxml and args['export'] then
-    local sitemapxml_xml, sitemapxml_xml_path = sitemapxml.make(
-      sitedata, templates, config.paths.public_html
-    )
-
-    file.export(sitemapxml_xml_path, sitemapxml_xml)
-  end
-
-  return
+  return site.make(sitedata, args['export'])
 end

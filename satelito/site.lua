@@ -10,6 +10,7 @@ local file = require 'satelito.file'
 local list = require 'satelito.list'
 local lume = require 'satelito.lib.lume.lume'
 local page = require 'satelito.page'
+local sitemapxml = require 'satelito.sitemapxml'
 
 --- From a filepath get the closest 'config.lua' by climbing the
 -- directory tree
@@ -32,9 +33,13 @@ end
 -- Make the site (from the sitedata)
 function site.make(sitedata)
   local duration
-  local export = _G.Satelito.args['export']
-  local timestart = _G.Satelito.timestart
+  local config = _G.Satelito.config
   local contentdir = _G.Satelito.contentdir
+  local export = _G.Satelito.args['export']
+  local make = _G.Satelito.args['make']
+  local publicdir = _G.Satelito.publicdir
+  local templates = _G.Satelito.templates
+  local timestart = _G.Satelito.timestart
 
   for i = 1, #sitedata do
     local html, html_path
@@ -43,10 +48,14 @@ function site.make(sitedata)
 
     sitedata[i].index = i
 
+    -- Lists
+    -- Subpages from the actual index page
     if sitedata[i].list ~= false and file.is_index(sitedata[i].path) then
       sitedata[i].children = list.get_children(sitedata[i].list, sitedata, sitedata[i].asc)
     end
 
+    -- Collections
+    -- Group of pages from specific relpaths
     if sitedata[i].collection and sitedata[i].collection_list then
       sitedata[i].collection = list.get_children(sitedata[i].collection_list, sitedata, sitedata[i].asc)
     end
@@ -126,6 +135,15 @@ function site.make(sitedata)
     if export then
       assets.export(sitedata[i])
     end
+  end
+
+  -- Make and export the sitemap.xml
+  if config.sitemapxml and make and export then
+    local sitemapxml_xml, sitemapxml_xml_path = sitemapxml.make(
+      sitedata, templates, publicdir
+    )
+
+    file.export(sitemapxml_xml_path, sitemapxml_xml)
   end
 
   duration = os.difftime(os.time(), timestart) > 0

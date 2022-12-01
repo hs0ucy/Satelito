@@ -14,6 +14,7 @@ local init
 local pipe
 local make
 local exec
+local purge
 
 local parser = argparse()
   :name 'satelito'
@@ -30,8 +31,10 @@ pipe:flag('-e --export', 'Export the outputed HTML in the *config.paths.public_h
 make = parser:command('make', 'Build the site from his directory.')
 make:flag('-e --export', 'Export the outputed HTML in the *config.paths.public_html* folder.')
 -- Set the exec command
-exec = parser:command('exec', 'Execute a script frome the bin directory')
+exec = parser:command('exec', 'Execute a script from the bin directory.')
 exec:argument 'bin name'
+-- Set the purge command
+purge = parser:command('purge', 'Delete everything in the public_html directory.')
 
 args = parser:parse()
 
@@ -145,9 +148,7 @@ end
 -- Make command
 -- Example: '$ satelito make --export'
 if args['make'] then
-  local config = _G.Satelito.config;
   local contentdir = _G.Satelito.contentdir
-  local templates = _G.Satelito.templates
   local sitedata = {}
 
   print('=> Fetching the markdown and HTML content ...')
@@ -167,4 +168,20 @@ if args['make'] then
   table.sort(lume.unique(sitedata), function(a, b) return a.idorder > b.idorder end)
 
   return site.make(sitedata)
+end
+
+-----------
+-- PURGE --
+-----------
+
+if args['purge'] then
+  local publicdir = _G.Satelito.publicdir
+
+  for filepath in dirtree.get(publicdir) do
+    if file.get_basename(filepath) ~= '.gitignore' then
+      os.execute('rm -Rv '..filepath)
+    end
+  end
+
+  print(os.clock())
 end

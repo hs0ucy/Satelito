@@ -2,6 +2,7 @@
 local dirtree = {}
 --
 local lfs = require 'lfs' -- luafilesystem
+local inspect = require 'inspect'
 
 function dirtree.get(dir)
   assert(dir and dir ~= '', 'directory parameter is missing or empty')
@@ -29,6 +30,40 @@ function dirtree.get(dir)
   end
 
   return coroutine.wrap(function() yieldtree(dir) end)
+end
+
+-- Reset the public_html/ directory
+-- Recursive function
+function dirtree.reset(dir)
+  local publicdir = _G.Satelito.publicdir
+  local _dir = dir
+
+  -- Removes slash if is one
+  if string.sub(dir, -1) == '/' then
+    _dir = string.sub(_dir, 1, -2)
+  end
+
+  for entry in lfs.dir(_dir) do
+    local type
+    if entry ~= '.'
+      and entry ~= '..'
+      and entry ~= '.gitignore'
+    then
+      entry = _dir..'/'..entry
+      type = lfs.attributes(entry).mode
+
+      if type == 'file' then
+        os.remove(entry)
+        print('❌ '.. entry)
+      elseif type == 'directory' then
+        dirtree.reset(entry)
+      end
+    end
+  end
+
+  if dir ~= publicdir then
+    lfs.rmdir(dir)
+  end
 end
 
 return dirtree

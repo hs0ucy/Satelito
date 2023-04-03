@@ -36,6 +36,7 @@ function site.make(sitedata)
   local config = _G.Satelito.config
   local contentdir = _G.Satelito.contentdir
   local export = _G.Satelito.args['export']
+  local verbose = _G.Satelito.args['verbose']
   local make = _G.Satelito.args['make']
   local publicdir = _G.Satelito.publicdir
   local templates = _G.Satelito.templates
@@ -45,6 +46,10 @@ function site.make(sitedata)
     local html, html_path
     local feed_xml, feed_xml_path
     local paginated
+
+    if verbose then
+      io.write('   ¬ ./' .. config.paths.content..sitedata[i].relpath)
+    end
 
     sitedata[i].index = i
 
@@ -134,6 +139,10 @@ function site.make(sitedata)
     -- Copy assets to the public_html/ folder
     if export then
       assets.export(sitedata[i])
+    end
+
+    if verbose then
+      io.write(' > ./'.. config.paths.public_html:sub(1, -2) .. sitedata[i].rellink .. ' ✔ \n')
     end
   end
 

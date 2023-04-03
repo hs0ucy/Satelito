@@ -24,14 +24,18 @@ local args
 
 -- Set 'init' command
 init = parser:command('init', 'Init the sample website in your $HOME folder.')
+
 -- Set 'pipe' command
 pipe = parser:command('pipe', 'Build the site by inputing one or more markdown files through the pipeline.')
 pipe:flag('-e --export', 'Export the outputed HTML in the *config.paths.public_html* folder.')
+
 -- Set 'make' command
 make = parser:command('make', 'Build the site from his directory.')
 make:flag('-e --export', 'Export the outputed HTML in the *config.paths.public_html* folder.')
+make:flag('-v --verbose', 'Displays in the terminal the source and destination of each content.')
+
 -- Set the exec command
-exec = parser:command('exec', 'Execute a script from the bin directory.')
+exec = parser:command('exec', 'Execute a script from the site\'s bin directory.')
 exec:argument 'bin name'
 -- Set the reset command
 reset = parser:command('reset', 'Delete everything in the public_html directory.')

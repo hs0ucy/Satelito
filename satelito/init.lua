@@ -150,7 +150,6 @@ end
 -- Example: '$ satelito make --export'
 if args['make'] then
   local contentdir = _G.Satelito.contentdir
-  local verbose = _G.Satelito.args['verbose']
   local sitedata = {}
 
   print('=> Fetching the markdown and HTML content ...')

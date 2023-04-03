@@ -162,12 +162,8 @@ end
 -- Create a dirtree
 function file.mkdir(filepath)
   local sep, pStr = package.config:sub(1, 1), ''
-  -- Check if the filepath is absolute or relative
-  local _filepath = (string.find(filepath, lfs.currentdir())
-                     and filepath
-                     or lfs.currentdir() .. '/' .. filepath)
+  local _filepath = lfs.currentdir()..file.get_relpath(filepath, lfs.currentdir())
 
-  --
   for dir in _filepath:gmatch('[^' .. sep .. ']+') do
     pStr = pStr .. sep .. dir
     lfs.mkdir(pStr)

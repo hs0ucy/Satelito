@@ -46,6 +46,8 @@ function site.make(sitedata)
     local feed_xml, feed_xml_path
     local paginated
 
+    io.write('-- ' .. sitedata[i].relpath)
+
     sitedata[i].index = i
 
     -- Lists
@@ -135,6 +137,8 @@ function site.make(sitedata)
     if export then
       assets.export(sitedata[i])
     end
+
+    io.write(' => '.. sitedata[i].rellink .. ' ✔ \n')
   end
 
   -- Make and export the sitemap.xml

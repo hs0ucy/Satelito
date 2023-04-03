@@ -35,6 +35,7 @@ end
 -- Reset the public_html/ directory
 -- Recursive function
 function dirtree.reset(dir)
+  local mimetypes = require 'mimetypes'
   local publicdir = _G.Satelito.publicdir
   local _dir = dir
 
@@ -52,7 +53,9 @@ function dirtree.reset(dir)
       entry = _dir..'/'..entry
       type = lfs.attributes(entry).mode
 
-      if type == 'file' then
+      if type == 'file'
+        and (mimetypes.guess(entry) == 'text/html' or mimetypes.guess(entry) == 'text/xml')
+      then
         os.remove(entry)
         print('❌ '.. entry)
       elseif type == 'directory' then

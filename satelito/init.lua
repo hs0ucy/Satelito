@@ -38,7 +38,7 @@ make:flag('-v --verbose', 'Displays in the terminal the source and destination o
 exec = parser:command('exec', 'Execute a script from the site\'s bin directory.')
 exec:argument 'bin name'
 -- Set the reset command
-reset = parser:command('reset', 'Delete everything in the public_html directory.')
+reset = parser:command('reset', 'Delete HTML and XML files in the public_html directory.')
 
 args = parser:parse()
 
@@ -185,8 +185,8 @@ if args['reset'] then
 
   repeat
     print('=> Reset ...')
-    print('=> Are you sure you want to delete the contents of the "'..publicdir..'" directory?')
-    print('=> Please answer with yes or no ...')
+    print('=> Are you sure you want to delete HTML and XML files in the "'..publicdir..'" folder?')
+    print('=> Please answer with "Yes" or "No" ...')
     io.flush()
 
     yes_or_no = string.lower(tostring(io.read()))

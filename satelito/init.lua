@@ -31,9 +31,10 @@ pipe:flag('-e --export', 'Export the outputed HTML in the *config.paths.public_h
 -- Set 'make' command
 make = parser:command('make', 'Build the site from his directory.')
 make:flag('-e --export', 'Export the outputed HTML in the *config.paths.public_html* folder.')
+make:flag('-v --verbose', 'Displays in the terminal the source and destination of each content.')
 
 -- Set the exec command
-exec = parser:command('exec', 'Execute a script frome the bin directory')
+exec = parser:command('exec', 'Execute a script from the site\'s bin directory.')
 exec:argument 'bin name'
 
 args = parser:parse()
@@ -149,6 +150,7 @@ end
 -- Example: '$ satelito make --export'
 if args['make'] then
   local contentdir = _G.Satelito.contentdir
+  local verbose = _G.Satelito.args['verbose']
   local sitedata = {}
 
   print('=> Fetching the markdown and HTML content ...')

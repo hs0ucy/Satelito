@@ -36,6 +36,7 @@ function site.make(sitedata)
   local config = _G.Satelito.config
   local contentdir = _G.Satelito.contentdir
   local export = _G.Satelito.args['export']
+  local verbose = _G.Satelito.args['verbose']
   local make = _G.Satelito.args['make']
   local publicdir = _G.Satelito.publicdir
   local templates = _G.Satelito.templates
@@ -46,7 +47,9 @@ function site.make(sitedata)
     local feed_xml, feed_xml_path
     local paginated
 
-    io.write('-- ' .. sitedata[i].relpath)
+    if verbose then
+      io.write('   ¬ ./' .. config.paths.content..sitedata[i].relpath)
+    end
 
     sitedata[i].index = i
 
@@ -138,7 +141,9 @@ function site.make(sitedata)
       assets.export(sitedata[i])
     end
 
-    io.write(' => '.. sitedata[i].rellink .. ' ✔ \n')
+    if verbose then
+      io.write(' > ./'.. config.paths.public_html:sub(1, -2) .. sitedata[i].rellink .. ' ✔ \n')
+    end
   end
 
   -- Make and export the sitemap.xml

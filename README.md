@@ -1,8 +1,5 @@
 # Satelito
 
-**Warning! Satelito and its [documentation](https://codeberg.org/hs0ucy/Satelito/wiki)
-are currently under development.**
-
 Satelito is a static site generator (SSG) made with Lua.
 
 ## Introduction

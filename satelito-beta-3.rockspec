@@ -5,7 +5,7 @@ source = {
     tag = "Beta-3"
 }
 description = {
-    homepage = "https://codeberg.org/hs0ucy/Satelito",
+    homepage = "git+https://codeberg.org/hs0ucy/Satelito.git",
     license = "MIT",
     summary = "Satelito is a static [web]site generator (ssg) made with Lua script."
 }

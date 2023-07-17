@@ -1,11 +1,11 @@
 package = "satelito"
 version = "beta-3"
 source = {
-    url = "git://soucy.cc/satelito.git",
+    url = "git+https://codeberg.org/hs0ucy/Satelito.git",
     tag = "Beta-3"
 }
 description = {
-    homepage = "git+https://codeberg.org/hs0ucy/Satelito.git",
+    homepage = "https://codeberg.org/hs0ucy/Satelito",
     license = "MIT",
     summary = "Satelito is a static [web]site generator (ssg) made with Lua script."
 }

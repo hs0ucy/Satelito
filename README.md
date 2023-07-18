@@ -4,7 +4,10 @@ Satelito is a static site generator (SSG) made with Lua.
 
 ## Introduction
 
-Satelito uses Markdown (and HTML) for basic content and optionally Lua files for metadata. There is no front matter support; but Lua tables are used for storing functions that can extend the functionality of your site.
+Satelito uses Markdown (and HTML) for basic content and optionally Lua
+files for metadata. There is no front matter support; but Lua tables
+are used for storing functions that can extend the functionality of
+your site.
 
 For templates, Satelito uses the [Etlua templating
 language](https://github.com/leafo/etlua). It is simple but powerful,
@@ -13,6 +16,9 @@ because it allows you to run Lua scripts directly in templates.
 Through the use of Satelito you become familiar with [Lua, a fast
 lightweight programming language](https://www.lua.org/about.html)
 that has a [small learning curve](https://learnxinyminutes.com/docs/lua/).
+
+See the project [wiki](https://codeberg.org/hs0ucy/Satelito/wiki) for
+further details.
 
 ## Features
 

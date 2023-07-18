@@ -19,7 +19,7 @@ local reset
 local parser = argparse()
   :name 'satelito'
   :description 'Satelito is a static site generator in lua script.'
-  :epilog 'For more info, see https://soucy.cc/git/satelito/file/README.md.html'
+  :epilog 'For more info, see https://codeberg.org/hs0ucy/Satelito'
 local args
 
 -- Set 'init' command

@@ -1,8 +1,8 @@
 package = "satelito"
-version = "beta-3.1"
+version = "1.0-1"
 source = {
     url = "git+https://codeberg.org/hs0ucy/Satelito.git",
-    tag = "Beta-3.1"
+    tag = "v1.0-1"
 }
 description = {
     homepage = "https://codeberg.org/hs0ucy/Satelito",

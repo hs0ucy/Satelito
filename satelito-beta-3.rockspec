@@ -6,7 +6,7 @@ source = {
 }
 description = {
     homepage = "https://codeberg.org/hs0ucy/Satelito",
-    license = "MIT",
+    license = "AGPL-3.0-only",
     summary = "Satelito is a static [web]site generator (ssg) made with Lua script."
 }
 dependencies = {

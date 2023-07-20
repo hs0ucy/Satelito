@@ -72,6 +72,8 @@ Then in the folder's project where is the `config.lua` file, type:
 
 And that's it, your new site is now built in the `public_html/` folder.
 
+[![asciicast](https://asciinema.org/a/598180.svg)](https://asciinema.org/a/598180)
+
 ## Basic concepts and conventions
 
 ### The configuration file

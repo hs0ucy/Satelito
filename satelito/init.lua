@@ -55,27 +55,29 @@ _G.Satelito = {}
 _G.Satelito.timestart = os.time()
 _G.Satelito.args = args
 
--- Put config.lua in a table
-print('=> Fetching the configuration file content ...')
-_G.Satelito.config = dofile(site.get_config(lfs.currentdir()..'/'))
+if not args['init'] then
+  -- Put config.lua in a table
+  print('=> Fetching the configuration file content ...')
+  _G.Satelito.config = dofile(site.get_config(lfs.currentdir()..'/'))
 
--- Change current directory for the config.lua's directory
-print('=> Moving where the site configuration file is located ...')
-lfs.chdir(file.get_dirname(site.get_config(lfs.currentdir()..'/')))
+  -- Change current directory for the config.lua's directory
+  print('=> Moving where the site configuration file is located ...')
+  lfs.chdir(file.get_dirname(site.get_config(lfs.currentdir()..'/')))
 
--- Then add the current directory to the package.path
-package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
+  -- Then add the current directory to the package.path
+  package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
 
--- Get the absolute path for the 'content' directory
-_G.Satelito.contentdir = lfs.currentdir()..'/'.._G.Satelito.config.paths.content
+  -- Get the absolute path for the 'content' directory
+  _G.Satelito.contentdir = lfs.currentdir()..'/'.._G.Satelito.config.paths.content
 
--- Get the absolute path for the 'public_html' directory
-_G.Satelito.publicdir = lfs.currentdir()..'/'.._G.Satelito.config.paths.public_html
+  -- Get the absolute path for the 'public_html' directory
+  _G.Satelito.publicdir = lfs.currentdir()..'/'.._G.Satelito.config.paths.public_html
 
--- Get the list of templates
-if args['make'] or args['pipe'] then
-  print('=> Fetching the templates ...')
-  _G.Satelito.templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. _G.Satelito.config.paths.templates))
+  -- Get the list of templates
+  if args['make'] or args['pipe'] then
+    print('=> Fetching the templates ...')
+    _G.Satelito.templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. _G.Satelito.config.paths.templates))
+  end
 end
 
 --print(inspect(_G.Satelito))
@@ -104,7 +106,7 @@ end
 -- Example '$ satelito init'
 if args['init'] then
   os.execute('mkdir ~/satelito-sample')
-  os.execute('git clone git://soucy.cc/satelito-sample.git ~/satelito-sample')
+  os.execute('git clone https://codeberg.org/hs0ucy/Satelito-sample.git ~/satelito-sample')
   print('------------------------------------------------------------------------------------------------------')
   os.execute('rm -Rf ~/satelito-sample/.git')
   os.execute('ls -la ~/satelito-sample')

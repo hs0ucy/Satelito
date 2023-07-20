@@ -72,6 +72,10 @@ Then in the folder's project where is the `config.lua` file, type:
 
 And that's it, your new site is now built in the `public_html/` folder.
 
+---
+
+See Satelito in action in this short video:
+
 [![asciicast](https://asciinema.org/a/598180.svg)](https://asciinema.org/a/598180)
 
 ## Basic concepts and conventions

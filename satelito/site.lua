@@ -131,7 +131,10 @@ function site.make(sitedata)
     end
 
     -- Feed
-    if file.is_index(sitedata[i].relpath) and export then
+    if file.is_index(sitedata[i].relpath)
+      and export
+      and sitedata[i].list ~= false
+    then
       feed_xml, feed_xml_path = feed.make(sitedata[i])
       file.export(feed_xml_path, feed_xml)
     end

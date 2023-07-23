@@ -184,6 +184,8 @@ Search for all the Markdown and HTML files of the first level with `find`:
 Watch change with [`entr`](http://eradman.com/entrproject/) to rebuild the project:
 
     find ~/satelito-sample/ | entr -s 'satelito make --export && echo "Rebuilt at $(date +%T)"'
+    
+[![asciicast](https://asciinema.org/a/598662.svg)](https://asciinema.org/a/598662)
 
 ## Theme
 

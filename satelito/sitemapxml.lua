@@ -10,7 +10,7 @@ function sitemapxml.make(sitedata, templates, destination)
   local sitemapxml_xml = _sitemapxml({sitemap = sitedata})
   local sitemapxml_xml_path = destination..'sitemap.xml'
 
-  return sitemapxml_xml, sitemapxml_xml_path
+  return sitemapxml_xml:gsub("\n[%s\n]*", "\n"):gsub("\n\n", "\n"), sitemapxml_xml_path
 end
 
 return sitemapxml

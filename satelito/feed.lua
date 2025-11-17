@@ -11,7 +11,7 @@ function feed.make(filemeta)
   local feed_xml = _feed(lume.extend({}, filemeta))
   local feed_xml_path = filemeta.exportlink:match('(.+)%..*')..'.xml'
 
-  return feed_xml, feed_xml_path
+  return feed_xml:gsub("\n[%s\n]*", "\n"), feed_xml_path
 end
 
 return feed

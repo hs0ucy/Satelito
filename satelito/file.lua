@@ -83,9 +83,9 @@ function file.get_lastmodified(filelist)
   return math.max(
     table.unpack(
       lume.map(filelist,
-               function(fl)
-                 return lfs.attributes(fl).modification
-               end
+        function(fl)
+          return lfs.attributes(fl).modification
+        end
   )))
 end
 

@@ -26,7 +26,7 @@ local args
 init = parser:command('init', 'Init the sample website in your $HOME folder.')
 
 -- Set 'pipe' command
-pipe = parser:command('pipe', 'Build the site by inputing one or more markdown files through the pipeline.')
+pipe = parser:command('pipe', 'Build the site by inputing one or more markdown (or HTML) files through the pipeline.')
 pipe:flag('-e --export', 'Export the outputed HTML in the *config.paths.public_html* folder.')
 pipe:flag('-v --verbose', 'Displays in the terminal the source and destination of each content.')
 
@@ -89,7 +89,7 @@ end
 if args['exec'] then
   package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
 
-  print(args['bin name'], inspect(lfs.currentdir()))
+  --print(args['bin name'], inspect(lfs.currentdir()))
 
   if args['bin name'] then
     dofile(lfs.currentdir() .. '/bin/'..args['bin name'])

@@ -26,11 +26,11 @@ function file.read(filepath)
   end
 
   local _file = assert(io.open(filepath, 'r'))
-	local content = _file:read '*a'
+  local content = _file:read '*a'
 
-	_file:close()
+  _file:close()
 
-	return content
+  return content
 end
 
 -- Create a file and add data in it

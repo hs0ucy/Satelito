@@ -1,3 +1,4 @@
+* Create a real relative link property (beaucause `rellink` it's not)
 * Tags should be lowecase to bypass doublons
 * Add an CLI option to change the base URL on build
 * Add more feedback for exec control

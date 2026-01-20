@@ -2,6 +2,10 @@
 
 Satelito is a static site generator (SSG) made with Lua.
 
+    Please note that Satelito will probably not work on Windows, simply
+    because I did not have access to that operating system. However, if
+    anyone would like to contribute to the code to fix this, I can help.
+
 ## Introduction
 
 Satelito uses Markdown (and HTML) for basic content and optionally Lua
@@ -184,7 +188,7 @@ Search for all the Markdown and HTML files of the first level with `find`:
 Watch change with [`entr`](http://eradman.com/entrproject/) to rebuild the project:
 
     find ~/satelito-sample/ | entr -s 'satelito make --export && echo "Rebuilt at $(date +%T)"'
-    
+
 [![asciicast](https://asciinema.org/a/598662.svg)](https://asciinema.org/a/598662)
 
 ## Theme

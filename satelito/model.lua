@@ -102,6 +102,10 @@ function model.set(filepath)
     return inc(lume.extend({}, config, pagedata))
   end
 
+  pagedata.get_url_route = function(child_rellink)
+    return child_rellink:gsub(pagedata.rellinkdir, '')
+  end
+
   return lume.extend({}, config, pagedata, {templates = templates})
 end
 

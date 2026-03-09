@@ -33,7 +33,7 @@ function page.make(filemeta, exportpath)
   -- Get the target location of the page
   local html_path = exportpath ~= nil and exportpath or filemeta.exportlink
 
-  return html:gsub("\n[%s\n]*", "\n"), html_path
+  return html, html_path
 end
 
 return page

@@ -24,6 +24,7 @@ build = {
     modules = {
         satelito = "satelito/init.lua",
         --
+        ["satelito.app"] = "satelito/app.lua",
         ["satelito.assets"] = "satelito/assets.lua",
         ["satelito.dirtree"] = "satelito/dirtree.lua",
         ["satelito.feed"] = "satelito/feed.lua",
@@ -34,6 +35,7 @@ build = {
         ["satelito.site"] = "satelito/site.lua",
         ["satelito.sitemapxml"] = "satelito/sitemapxml.lua",
         ["satelito.template"] = "satelito/template.lua",
+        ["satelito.util"] = "satelito/util.lua",
         ["satelito.lib.lume.lume"] = "satelito/lib/lume/lume.lua",
         ["satelito.lib.lume.test.test"] = "satelito/lib/lume/test/test.lua",
         ["satelito.lib.lume.test.util.tester"] = "satelito/lib/lume/test/util/tester.lua",

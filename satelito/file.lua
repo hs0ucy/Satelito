@@ -181,4 +181,22 @@ function file.export(filepath, filecontent)
   return file.write(filepath, filecontent)
 end
 
+--- From a filepath get the closest 'config.lua' by climbing the
+-- directory tree
+-- Recursive function
+function file.get_config(filepath)
+  assert(filepath and filepath ~= '', 'The filepath parameter is missing or empty.')
+
+  local dir = filepath:match("(.*/)")
+  local dir_parent = string.sub(dir, 1, -2):match("(.*/)")
+
+  for entry in lfs.dir(dir) do
+    if entry and entry == 'config.lua' then
+      return dir .. entry
+    end
+  end
+
+  return file.get_config(dir_parent)
+end
+
 return file

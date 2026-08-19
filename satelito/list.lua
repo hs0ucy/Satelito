@@ -1,6 +1,7 @@
 -- @module list
 local list = {}
 --
+local app = require 'satelito.app'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
 local model = require 'satelito.model'
@@ -32,7 +33,7 @@ end
 function list.get_children(children_list, sitedata, asc)
   local children = {}
   local relpaths = {}
-  local contentdir = _G.Satelito.contentdir
+  local contentdir = app.paths.input.content
 
   if children_list then
     for i = 1, #sitedata do

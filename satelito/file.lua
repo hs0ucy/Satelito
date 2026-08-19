@@ -140,10 +140,9 @@ function file.get_list(filepath, dirname)
 end
 
 -- Get a table collection of contents
-function file.get_collection(collection)
+function file.get_collection(collection, contentdir)
   if collection and type(collection) == 'table' then
     local collection_list = {}
-    local contentdir = _G.Satelito.contentdir
 
     for i = 1, #collection do
       if lfs.attributes(contentdir..collection[i]).mode == 'directory' then

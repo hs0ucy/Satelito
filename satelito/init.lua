@@ -3,12 +3,14 @@
 local argparse = require 'argparse'
 local inspect = require 'inspect'
 local lfs = require 'lfs'
---
 local lume = require 'satelito.lib.lume.lume'
+--
+local app = require 'satelito.app'
 local model = require 'satelito.model'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
 local site = require 'satelito.site'
+local util = require 'satelito.util'
 --
 local init
 local pipe
@@ -43,6 +45,8 @@ reset = parser:command('reset', 'Delete HTML and XML files in the public_html di
 
 args = parser:parse()
 
+print(inspect(args))
+
 -- Started
 print('=> ☾ Satelito is here ☽ ...')
 
@@ -50,37 +54,21 @@ print('=> ☾ Satelito is here ☽ ...')
 -- GLOBALS --
 -------------
 
--- Set the Satelito global table
-_G.Satelito = {}
-_G.Satelito.timestart = os.time()
-_G.Satelito.args = args
+-- Set the arguments list in the global values
+app.args = args
 
 if not args['init'] then
-  -- Put config.lua in a table
   print('=> Fetching the configuration file content ...')
-  _G.Satelito.config = dofile(site.get_config(lfs.currentdir()..'/'))
 
   -- Change current directory for the config.lua's directory
   print('=> Moving where the site configuration file is located ...')
-  lfs.chdir(file.get_dirname(site.get_config(lfs.currentdir()..'/')))
+  lfs.chdir(
+    file.get_dirname(app.paths.config)
+  )
 
   -- Then add the current directory to the package.path
   package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
-
-  -- Get the absolute path for the 'content' directory
-  _G.Satelito.contentdir = lfs.currentdir()..'/'.._G.Satelito.config.paths.content
-
-  -- Get the absolute path for the 'public_html' directory
-  _G.Satelito.publicdir = lfs.currentdir()..'/'.._G.Satelito.config.paths.public_html
-
-  -- Get the list of templates
-  if args['make'] or args['pipe'] then
-    print('=> Fetching the templates ...')
-    _G.Satelito.templates = lume.array(dirtree.get(lfs.currentdir() .. '/' .. _G.Satelito.config.paths.templates))
-  end
 end
-
---print(inspect(_G.Satelito))
 
 ----------
 -- EXEC --
@@ -88,8 +76,6 @@ end
 
 if args['exec'] then
   package.path = package.path .. ';'.. lfs.currentdir() ..'/?.lua'
-
-  --print(args['bin name'], inspect(lfs.currentdir()))
 
   if args['bin name'] then
     dofile(lfs.currentdir() .. '/bin/'..args['bin name'])
@@ -156,7 +142,7 @@ end
 -- Make command
 -- Example: '$ satelito make --export'
 if args['make'] then
-  local contentdir = _G.Satelito.contentdir
+  local contentdir = app.paths.input.content
   local sitedata = {}
 
   print('=> Fetching the markdown and HTML content ...')
@@ -183,7 +169,7 @@ end
 -----------
 
 if args['reset'] then
-  local publicdir = _G.Satelito.publicdir
+  local publicdir = app.paths.output
   local yes_or_no
 
   repeat

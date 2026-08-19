@@ -3,6 +3,8 @@ local model = {}
 --
 local etlua = require 'etlua'
 local lfs = require 'lfs' -- luafilesystem
+---
+local app = require 'satelito.app'
 local lume = require 'satelito.lib.lume.lume'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
@@ -12,10 +14,10 @@ local inspect = require 'inspect'
 
 function model.set(filepath)
   local pagedata = file.get_metafile(filepath) or {}
-  local config = _G.Satelito.config
-  local contentdir = _G.Satelito.contentdir
-  local publicdir = _G.Satelito.publicdir
-  local templates = _G.Satelito.templates
+  local config = app.config
+  local contentdir = app.paths.input.content
+  local publicdir = app.paths.output
+  local templates = app.list.templates
   local time_created
 
   -- If required properties are nil
@@ -80,7 +82,7 @@ function model.set(filepath)
   -- Collection
   -- File list
   if pagedata.collection then
-    pagedata.collection_list = file.get_collection(pagedata.collection)
+    pagedata.collection_list = file.get_collection(pagedata.collection, contentdir)
   end
 
   -- Change the language for a specific content

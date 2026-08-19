@@ -36,7 +36,7 @@ end
 -- Recursive function
 function dirtree.reset(dir)
   local mimetypes = require 'mimetypes'
-  local publicdir = _G.Satelito.publicdir
+  local publicdir = app.paths.output
   local _dir = dir
 
   -- Removes slash if is one

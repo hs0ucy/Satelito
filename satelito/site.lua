@@ -4,6 +4,7 @@ local site = {}
 local inspect = require 'inspect'
 local lfs = require 'lfs'
 --
+local app = require 'satelito.app'
 local assets = require 'satelito.assets'
 local feed = require 'satelito.feed'
 local file = require 'satelito.file'
@@ -15,14 +16,14 @@ local sitemapxml = require 'satelito.sitemapxml'
 -- Make the site (from the sitedata)
 function site.make(sitedata)
   local duration
-  local config = _G.Satelito.config
-  local contentdir = _G.Satelito.contentdir
-  local export = _G.Satelito.args['export']
-  local verbose = _G.Satelito.args['verbose']
-  local make = _G.Satelito.args['make']
-  local publicdir = _G.Satelito.publicdir
-  local templates = _G.Satelito.templates
-  local timestart = _G.Satelito.timestart
+  local config = app.config
+  local contentdir = app.paths.input.content
+  local export = app.args['export']
+  local verbose = app.args['verbose']
+  local make = app.args['make']
+  local publicdir = app.paths.output
+  local templates = app.list.templates
+  local timestart = app.time.start
 
   for i = 1, #sitedata do
     local html, html_path

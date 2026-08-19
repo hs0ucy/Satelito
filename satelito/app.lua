@@ -16,17 +16,21 @@ app.time = {
   start = os.time(),
 }
 
-app.config = dofile(file.get_config(lfs.currentdir()..'/'))
-
 app.paths = {
-  input = {
-    content = lfs.currentdir()..'/'..app.config.paths.content,
-    templates = lfs.currentdir()..'/'..app.config.paths.templates,
-  },
-
-  output = lfs.currentdir()..'/'..app.config.paths.public_html
+  config = file.get_config(lfs.currentdir()..'/')
 }
 
-app.templates = lume.array(dirtree.get(app.paths.input.templates))
+app.config = dofile(app.paths.config)
+
+app.paths.input = {
+    content = lfs.currentdir()..'/'..app.config.paths.content,
+    templates = lfs.currentdir()..'/'..app.config.paths.templates,
+}
+
+app.paths.output = lfs.currentdir()..'/'..app.config.paths.public_html
+
+app.list = {
+  templates = util.array(dirtree.get(app.paths.input.templates))
+}
 
 return app

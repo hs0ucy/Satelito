@@ -3,7 +3,7 @@ local util = {}
 
 function util.array(...)
   local t = {}
-  for x in ... do t[t+1] = x end
+  for x in ... do t[#t+1] = x end
   return t
 end
 

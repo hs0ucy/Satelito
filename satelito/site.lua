@@ -9,7 +9,6 @@ local assets = require 'satelito.assets'
 local feed = require 'satelito.feed'
 local file = require 'satelito.file'
 local list = require 'satelito.list'
-local lume = require 'satelito.lib.lume.lume'
 local page = require 'satelito.page'
 local sitemapxml = require 'satelito.sitemapxml'
 
@@ -146,7 +145,7 @@ function site.make(sitedata)
     or 'in less than 1 second.'
 
   print('--------------------------------------------------------------------------')
-  print('Satelito built '..lume.count(sitedata)..' HTML page(s) '..duration)
+  print('Satelito built '.. #sitedata ..' HTML page(s) '..duration)
 end
 
 return site

@@ -5,7 +5,7 @@ local etlua = require 'etlua'
 local lfs = require 'lfs' -- luafilesystem
 ---
 local app = require 'satelito.app'
-local lume = require 'satelito.lib.lume.lume'
+local util = require 'satelito.util'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
 local markdown = require 'discount' -- lua-discount
@@ -43,7 +43,7 @@ function model.set(filepath)
 
   pagedata.time_created = time_created
   pagedata.time_modification = lfs.attributes(filepath).modification
-  pagedata.time_modified_child = file.get_lastmodified(lume.array(dirtree.get(file.get_dirname(filepath))))
+  pagedata.time_modified_child = file.get_lastmodified(util.array(dirtree.get(file.get_dirname(filepath))))
 
   -- Unique page ID for the Atom feed
   pagedata.id = 'tag:' .. config.siteurl:match('^%w+://([^/]+)') .. ',' .. pagedata.date .. ':' .. pagedata.rellink
@@ -57,7 +57,7 @@ function model.set(filepath)
     if pagedata.lua then
       local lua_in_content = etlua.compile(file.read(filepath))
 
-      that_content = lua_in_content(lume.extend({}, config, pagedata))
+      that_content = lua_in_content(util.extend({}, config, pagedata))
     else
       that_content = file.read(filepath)
     end
@@ -101,14 +101,14 @@ function model.set(filepath)
   pagedata.include = function(templatename)
     local inc = etlua.compile(file.read(template.find(templates, templatename)))
 
-    return inc(lume.extend({}, config, pagedata))
+    return inc(util.extend({}, config, pagedata))
   end
 
   pagedata.get_url_route = function(child_rellink)
     return child_rellink:gsub(pagedata.rellinkdir, '')
   end
 
-  return lume.extend({}, config, pagedata, {templates = templates})
+  return util.extend({}, config, pagedata, {templates = templates})
 end
 
 return model

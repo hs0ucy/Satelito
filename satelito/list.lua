@@ -2,6 +2,7 @@
 local list = {}
 --
 local app = require 'satelito.app'
+local util = require 'satelito.util'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
 local model = require 'satelito.model'
@@ -23,7 +24,7 @@ function list.set_pagination(pagelist, len)
       i = i + len
     end
 
-    slicedlist[#slicedlist+1] = lume.slice(pagelist, j, i)
+    slicedlist[#slicedlist+1] = util.slice(pagelist, j, i)
   end
 
   return slicedlist

@@ -1,14 +1,12 @@
 -- @module app
+local app = {}
 
 local inspect = require('inspect')
 local lfs = require('lfs')
 ---
-local lume = require 'satelito.lib.lume.lume'
 local util = require 'satelito.util'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
-
-local app = {}
 
 app.args = arg
 

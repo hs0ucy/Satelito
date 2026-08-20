@@ -3,7 +3,6 @@
 local argparse = require 'argparse'
 local inspect = require 'inspect'
 local lfs = require 'lfs'
-local lume = require 'satelito.lib.lume.lume'
 --
 local app = require 'satelito.app'
 local model = require 'satelito.model'
@@ -22,6 +21,7 @@ local parser = argparse()
   :name 'satelito'
   :description 'Satelito is a static site generator in lua script.'
   :epilog 'For more info, see https://codeberg.org/hs0ucy/Satelito'
+
 local args
 
 -- Set 'init' command
@@ -45,20 +45,14 @@ reset = parser:command('reset', 'Delete HTML and XML files in the public_html di
 
 args = parser:parse()
 
-print(inspect(args))
-
 -- Started
 print('=> ☾ Satelito is here ☽ ...')
-
--------------
--- GLOBALS --
--------------
 
 -- Set the arguments list in the global values
 app.args = args
 
 if not args['init'] then
-  print('=> Fetching the configuration file content ...')
+  print('=> Fetching the configuration file ...')
 
   -- Change current directory for the config.lua's directory
   print('=> Moving where the site configuration file is located ...')
@@ -118,7 +112,7 @@ if args['pipe'] then
       local pagedata = model.set(filepath)
 
       -- Add the pagedata of the file into the sitedata table
-      if lume.count(sitedata) == 0 then
+      if #sitedata == 0 then
         print('=> Fetching the markdown and HTML content ...')
       end
 
@@ -126,11 +120,11 @@ if args['pipe'] then
     end
   end
 
-  print('=> '..lume.count(sitedata)..' content found')
+  print('=> '..#sitedata..' content found')
   print('=> Making the web site ...')
 
   -- Sorting by alphanum
-  table.sort(lume.unique(sitedata), function(a, b) return a.idorder > b.idorder end)
+  table.sort(sitedata, function(a, b) return a.idorder > b.idorder end)
 
   return site.make(sitedata)
 end
@@ -155,11 +149,11 @@ if args['make'] then
     end
   end
 
-  print('=> '..lume.count(sitedata)..' content found')
+  print('=> '..#sitedata..' content found')
   print('=> Making the web site ...')
 
   -- Sort before make the website
-  table.sort(lume.unique(sitedata), function(a, b) return a.idorder > b.idorder end)
+  table.sort(sitedata, function(a, b) return a.idorder > b.idorder end)
 
   return site.make(sitedata)
 end

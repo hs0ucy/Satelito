@@ -2,15 +2,17 @@
 local assets = {}
 --
 local file = require 'satelito.file'
+local util = require 'satelito.util'
+--
 local lfs = require 'lfs' -- luafilesystem
-local lume = require 'satelito.lib.lume.lume'
 local mimetypes = require 'mimetypes'
+local inspect = require 'inspect'
 
 function assets.export(filemeta)
   local mtypes = filemeta.mimetypes
-  local siblings = lume.array(lfs.dir(file.get_dirname(filemeta.paths.content..filemeta.relpath)))
+  local siblings = util.array(lfs.dir(file.get_dirname(filemeta.paths.content..filemeta.relpath)))
   local function is_in_mimetypes(f)
-    return lume.any(mtypes, function(mtype) return mtype == mimetypes.guess(f) end)
+    return util.any(mtypes, function(mtype) return mtype == mimetypes.guess(f) end)
   end
 
   for i = 1, #siblings do

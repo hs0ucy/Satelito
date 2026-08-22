@@ -41,4 +41,45 @@ function util.slice(t, i, j)
   return rtn
 end
 
+function util.concat(...)
+  local _t = {}
+  for i = 1, select("#", ...) do
+    local t = select(i, ...)
+
+    if t ~= nil then
+      for _, v in ipairs(t) do
+        _t[#_t + 1] = v
+      end
+    end
+  end
+  return _t
+end
+
+function util.map(t, fn)
+  local _t = {}
+  for i, v in ipairs(t) do
+    _t[i] = fn(v)
+  end
+  return _t
+end
+
+function util.find(t, value)
+  for i, v in ipairs(t) do
+    if v == value then
+      return i
+    end
+  end
+  return nil
+end
+
+function util.match(t, fn)
+  for k, v in ipairs(t) do
+    if fn(v) then
+      return v, k
+    end
+  end
+
+  return nil
+end
+
 return util

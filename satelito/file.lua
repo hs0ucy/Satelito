@@ -1,10 +1,12 @@
 -- @module file
 local file = {}
 --
+local inspect = require 'inspect'
 local lfs = require 'lfs'
 local mimetypes = require 'mimetypes'
-local lume = require 'satelito.lib.lume.lume'
+local util = require 'satelito.util'
 local dirtree = require 'satelito.dirtree'
+
 
 -- Check if a file exists
 function file.exists(filepath)
@@ -82,7 +84,7 @@ end
 function file.get_lastmodified(filelist)
   return math.max(
     table.unpack(
-      lume.map(filelist,
+      util.map(filelist,
         function(fl)
           return lfs.attributes(fl).modification
         end
@@ -152,7 +154,7 @@ function file.get_collection(collection, contentdir)
       end
     end
 
-    return lume.concat(table.unpack(collection_list))
+    return util.concat(table.unpack(collection_list))
   end
 
   return

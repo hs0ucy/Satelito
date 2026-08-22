@@ -1,11 +1,11 @@
 -- @module template
 local template = {}
 --
-local lume = require 'satelito.lib.lume.lume'
+local util = require 'satelito.util'
 
 -- Find the path to a template file from his name
 function template.find(templates, templatename)
-  local _template = lume.match(
+  local _template = util.match(
     templates,
     function(tpl)
       -- Try to find a match

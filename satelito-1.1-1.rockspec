@@ -36,9 +36,6 @@ build = {
         ["satelito.sitemapxml"] = "satelito/sitemapxml.lua",
         ["satelito.template"] = "satelito/template.lua",
         ["satelito.util"] = "satelito/util.lua",
-        ["satelito.lib.lume.lume"] = "satelito/lib/lume/lume.lua",
-        ["satelito.lib.lume.test.test"] = "satelito/lib/lume/test/test.lua",
-        ["satelito.lib.lume.test.util.tester"] = "satelito/lib/lume/test/util/tester.lua",
         ["satelito.lib.slugify"] = "satelito/lib/slugify.lua",
     },
     install = {

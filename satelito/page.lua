@@ -2,7 +2,7 @@
 local page = {}
 --
 local etlua = require 'etlua'
-local lume = require 'satelito.lib.lume.lume'
+local util = require 'satelito.util'
 local file = require 'satelito.file'
 local template = require 'satelito.template'
 
@@ -22,12 +22,12 @@ function page.make(filemeta, exportpath)
 
   -- Then put them all together
   local html = layout(
-    lume.extend({},
+    util.extend({},
       filemeta,
-      {post = post(lume.extend({}, filemeta))},
-      {head = head(lume.extend({}, filemeta))},
-      {navigation = navigation(lume.extend({}, filemeta))},
-      {footer = footer(lume.extend({}, filemeta))}
+      {post = post(util.extend({}, filemeta))},
+      {head = head(util.extend({}, filemeta))},
+      {navigation = navigation(util.extend({}, filemeta))},
+      {footer = footer(util.extend({}, filemeta))}
     )
   )
   -- Get the target location of the page

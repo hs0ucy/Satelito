@@ -6,7 +6,6 @@ local util = require 'satelito.util'
 local dirtree = require 'satelito.dirtree'
 local file = require 'satelito.file'
 local model = require 'satelito.model'
-local lume = require 'satelito.lib.lume.lume'
 
 -- Pagination
 function list.set_pagination(pagelist, len)
@@ -42,7 +41,7 @@ function list.get_children(children_list, sitedata, asc)
     end
 
     for i = 1, #children_list do
-      local is_exists = lume.find(relpaths, children_list[i])
+      local is_exists = util.find(relpaths, children_list[i])
 
       if is_exists then
         children[#children+1] = sitedata[is_exists]

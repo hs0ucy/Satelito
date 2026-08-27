@@ -30,7 +30,7 @@ function site.make(sitedata)
     local paginated
 
     if verbose then
-      io.write('   ¬ ./' .. config.paths.content..sitedata[i].relpath)
+      io.write('=> [created] ./' .. config.paths.content..sitedata[i].relpath)
     end
 
     sitedata[i].index = i

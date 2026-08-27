@@ -163,20 +163,20 @@ end
 -----------
 
 if args['reset'] then
-  local publicdir = app.paths.output
+  local output = app.paths.output
   local yes_or_no
 
   repeat
     print('=> Reset ...')
-    print('=> Are you sure you want to delete HTML and XML files in the "'..publicdir..'" folder?')
-    print('=> Please answer with "Yes" or "No" ...')
+    print('=> Are you sure you want to delete all the HTML and XML files in the "'..output..'" folder?')
+    print('=> Please answer with [Yes|No] ...')
     io.flush()
 
     yes_or_no = string.lower(tostring(io.read()))
   until yes_or_no == 'yes' or yes_or_no == 'no'
 
   if yes_or_no == 'yes' then
-    dirtree.reset(publicdir)
+    dirtree.reset(output, output)
 
     print('=> Done')
   else

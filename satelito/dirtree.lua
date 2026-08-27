@@ -34,9 +34,8 @@ end
 
 -- Reset the public_html/ directory
 -- Recursive function
-function dirtree.reset(dir)
+function dirtree.reset(dir, first_dir)
   local mimetypes = require 'mimetypes'
-  local publicdir = app.paths.output
   local _dir = dir
 
   -- Removes slash if is one
@@ -54,18 +53,19 @@ function dirtree.reset(dir)
       type = lfs.attributes(entry).mode
 
       if type == 'file'
-        and (mimetypes.guess(entry) == 'text/html' or mimetypes.guess(entry) == 'text/xml')
+        and (mimetypes.guess(entry) == 'text/html'
+          or mimetypes.guess(entry) == 'application/xml')
       then
         os.remove(entry)
-        print('❌ '.. entry)
+        print('=> [deleted] ' .. entry)
       elseif type == 'directory' then
         dirtree.reset(entry)
       end
     end
   end
 
-  if dir ~= publicdir then
-    lfs.rmdir(dir)
+  if _dir ~= first_dir then
+    os.remove(_dir)
   end
 end
 

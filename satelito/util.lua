@@ -1,5 +1,6 @@
 -- @module util
 local util = {}
+
 local absindex = function(len, i)
   return i < 0 and (len + i + 1) or i
 end
@@ -42,25 +43,25 @@ function util.slice(t, i, j)
 end
 
 function util.concat(...)
-  local _t = {}
+  local rtn = {}
   for i = 1, select("#", ...) do
     local t = select(i, ...)
 
     if t ~= nil then
       for _, v in ipairs(t) do
-        _t[#_t + 1] = v
+        rtn[#rtn + 1] = v
       end
     end
   end
-  return _t
+  return rtn
 end
 
 function util.map(t, fn)
-  local _t = {}
+  local rtn = {}
   for i, v in ipairs(t) do
-    _t[i] = fn(v)
+    rtn[i] = fn(v)
   end
-  return _t
+  return rtn
 end
 
 function util.find(t, value)
@@ -80,6 +81,22 @@ function util.match(t, fn)
   end
 
   return nil
+end
+
+function util.invert(t)
+  local rtn = {}
+  for k, v in pairs(t) do rtn[v] = k end
+
+  return rtn
+end
+
+function util.unique(t)
+  local rtn = {}
+  for k in pairs(util.invert(t)) do
+    rtn[#rtn + 1] = k
+  end
+
+  return rtn
 end
 
 return util

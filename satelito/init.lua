@@ -1,7 +1,6 @@
 #!/usr/bin/env lua
 --
 local argparse = require 'argparse'
-local inspect = require 'inspect'
 local lfs = require 'lfs'
 --
 local app = require 'satelito.app'
@@ -48,10 +47,31 @@ args = parser:parse()
 -- Started
 print('=> ☾ Satelito is here ☽ ...')
 
--- Set the arguments list in the global values
-app.args = args
-
 if not args['init'] then
+  -- Set the arguments list in the global values
+  app.args = args
+
+  app.time = {
+    start = os.time(),
+  }
+
+  app.paths = {
+    config = file.get_config(lfs.currentdir()..'/')
+  }
+
+  app.config = dofile(app.paths.config)
+
+  app.paths.input = {
+    content = lfs.currentdir()..'/'..app.config.paths.content,
+    templates = lfs.currentdir()..'/'..app.config.paths.templates,
+  }
+
+  app.paths.output = lfs.currentdir()..'/'..app.config.paths.public_html
+
+  app.list = {
+    templates = util.array(dirtree.get(app.paths.input.templates))
+  }
+
   print('=> Fetching the configuration file ...')
 
   -- Change current directory for the config.lua's directory
